@@ -9,8 +9,8 @@
 // cfp:cfp/skills/draft/SKILL.md:110
 // cfp:cfp/scripts/cfplib/profile.py:26,273-355,391-443
 // cfp:cfp/scripts/cfplib/review.py:73
-// cfp:cfp/scripts/cfp_store.py:328-330
-// cfp:cfp/scripts/cfplib/store.py:67-76
+// cfp:cfp/scripts/cfp_store.py:375-377
+// cfp:cfp/scripts/cfplib/store.py:85-98
 
 `cfp` ships with a profile for KubeCon + CloudNativeCon.
 When your next talk goes to another conference, you build its profile with `/cfp:profile new`.
