@@ -1,21 +1,23 @@
 = Install and first run
 
 // Sources:
-// cfp:README.md:7-17,25,27,29,45
-// cfp:Makefile:3-4,11-22
-// cfp:cfp/skills/init/SKILL.md:14-41,43-56,101-111
-// cfp:cfp/scripts/cfplib/config.py:15-22,39-45,48-55,132-169
-// cfp:cfp/skills/_shared/preamble.md:7-16,19-20
-// cfp:cfp/scripts/cfp_store.py:69,287-291
-// cfp:cfp/hooks/scripts/context-hook.py
-// cfp:cfp/scripts/cfplib/paths.py
-// cfp:cfp/scripts/cfplib/seeds.py
-// cfp:specs/002-xdg-config-store/spec.md
-// prose:README.md:74-82
+// cfp:README.md:7-20,22-32,34-56,58-68,70-88
+// cfp:README.md
+// cfp:Makefile:3-4,11-30,53-58
+// cfp:cfp/skills/init/SKILL.md:12-64
+// cfp:cfp/skills/init/SKILL.md
+// cfp:cfp/scripts/cfplib/config.py:32-45,107-117
+// cfp:cfp/skills/_shared/preamble.md:7-24
+// cfp:cfp/scripts/cfp_store.py:294-307,311-325,331-350
+// cfp:cfp/hooks/scripts/context-hook.py:8-12,38-54
+// cfp:cfp/scripts/cfplib/seeds.py:72-133,136-152
+// cfp:cfp/scripts/cfplib/paths.py:58-94,134-193
+// cfp:specs/002-xdg-config-store/spec.md:114,120-123,127-131,164
+// prose:README.md:64-72
 // url:https://code.claude.com/docs/en/plugins/install.md
 
 Two things stand between you and your first proposal.
-`cfp` has to be installed in Claude Code, and it needs a store, the folder where it keeps your talks, proposals, bios, and conference profiles.
+You install `cfp` from its plugin marketplace, and it needs a store, the folder where it keeps your talks, proposals, bios, and conference profiles.
 This page takes care of both.
 If you haven't met cfp yet, xref:index.adoc[What cfp does] gives you the big picture first.
 
@@ -28,24 +30,16 @@ You don't need a virtual environment, because cfp's scripts use only Python's st
 
 == Install cfp
 
-You install cfp from a local clone of its repository.
-In Claude Code's terms, a marketplace is a catalog of plugins, and Claude Code has to know about a marketplace before you can install from it.
-The cc-cfp repository is its own marketplace, called `cc-cfp-marketplace`, and one `make` target registers it and installs the plugin.
+A marketplace is a catalog of plugins that Claude Code can install from.
+`cfp` lives in the cc-rhuss-marketplace, so you add that catalog once and then install the plugin from it.
 
-. Clone the repository and install the plugin:
+. Add the marketplace and install the plugin in Claude Code:
 +
-[source,bash,subs="attributes+"]
+[source,text]
 ----
-git clone {cfp-repo}.git
-cd cc-cfp
-make install
+/plugin marketplace add rhuss/cc-rhuss-marketplace
+/plugin install cfp@cc-rhuss-marketplace
 ----
-+
-Here's what `make install` does.
-It adds your clone to Claude Code as the marketplace `cc-cfp-marketplace`, or updates that marketplace when it's already there.
-If cfp is already installed, it removes it first.
-Then it runs `claude plugin install cfp@cc-cfp-marketplace`.
-Installed from the shell like this, a plugin gets user scope by default, which means it's enabled for you in every project on this machine.
 +
 Check: Claude Code's plugin list includes cfp.
 +
@@ -53,20 +47,45 @@ Check: Claude Code's plugin list includes cfp.
 ----
 claude plugin list
 ----
-// expect: contains "cfp@cc-cfp-marketplace"
+// expect: contains "cfp@cc-rhuss-marketplace"
 
-. Start Claude Code with `claude`.
-A plugin you install from your shell loads the next time you start Claude Code.
-Already have a session open?
-Run `/reload-plugins` in it instead.
-+
-Check: when you type `/` in Claude Code, the list shows cfp's commands in the form `/cfp:<name>`, for example `/cfp:init` and `/cfp:draft`.
+. Type `/` in Claude Code, and cfp's commands appear in the form `/cfp:<name>`, for example `/cfp:init` and `/cfp:draft`.
 
 === Optional: cc-prose for the voice pass
 
 `cfp` runs the cc-prose humanizer in a step called the voice pass (xref:index.adoc[What cfp does] explains both).
 Without cc-prose, cfp skips the voice pass and tells you so.
-If you want it, cc-prose installs the same way as cfp: clone {prose-repo}[its repository] and run `make install` there.
+If you want it, cc-prose installs from the same marketplace:
+
+[source,text]
+----
+/plugin marketplace add rhuss/cc-rhuss-marketplace
+/plugin install prose@cc-rhuss-marketplace
+----
+
+=== Development: install from a checkout
+
+To work on the plugin itself, install it from your checkout instead of the marketplace.
+`make install` adds the repository to Claude Code as the local `cc-cfp-marketplace` and installs `cfp@cc-cfp-marketplace` from it.
+Uninstall the marketplace copy first, so the two do not load side by side, and use `make uninstall` to remove the development copy again.
+
+. Remove the marketplace copy in Claude Code:
++
+[source,text]
+----
+/plugin uninstall cfp@cc-rhuss-marketplace
+----
+
+. Clone the repository and install the plugin from the checkout:
++
+[source,bash,subs="attributes+"]
+----
+git clone {cfp-repo}.git
+cd cc-cfp
+make install
+----
+
+Run `make install` again after each change.
 
 == Set up your store
 
@@ -88,7 +107,7 @@ It asks them one at a time:
 The default, offered first and shown as a full path, is `~/.local/share/cc-cfp/store`.
 More precisely, it's the store that cfp resolves without `--store`: `CFP_STORE` when set, else the path in your config file, else `<data folder>/store` (see <<where-cfp-keeps-its-files>>).
 If `~/Obsidian` holds vaults, you also get the `Talks` folder of up to three of them, sorted by name, as further choices.
-"Other" lets you type any path, for example the `Talks` folder of another vault.
+You can also type any other path, for example the `Talks` folder of another vault.
 * *Your name.*
 It's required, and cfp uses it in third-person bios and in drafts.
 * *Your company or affiliation.*
@@ -101,7 +120,7 @@ If it finds none, it says so, and the voice pass runs the humanizer without a na
 This is the maximum number of committee review rounds before the review loop stops: 3 by default, anything from 1 to 10.
 
 +
-Check: `/cfp:init` ends with a short summary that lists the store path, the config file, your personal profiles folder, the seeded profiles, your name, company, voice profile, and review rounds, and the commands to try next: `/cfp:draft`, `/cfp:bio new`, and `/cfp:profile list`.
+Check: `/cfp:init` ends with a short summary: store path, config file, personal profiles folder, seeded profiles, your name, company, voice profile, review rounds, and next commands (`/cfp:draft`, `/cfp:bio new`, `/cfp:profile list`).
 
 == What /cfp:init creates
 
@@ -113,8 +132,7 @@ In the store folder, it creates:
 * a copy of the shipped KubeCon + CloudNativeCon profile under `profiles/`, marked as approved so drafting works right away;
 * a copy of each of your personal profiles, also marked as approved.
 
-When you have not chosen a default profile, the first profile name in alphabetical order becomes the default.
-Without personal profiles that is KubeCon; a personal profile such as `acme` comes first.
+When you have not chosen a default profile, `/cfp:init` sets it to the first profile in the store, which without personal profiles is KubeCon.
 
 Outside the store, it writes `config.json` in your config folder (by default `~/.config/cc-cfp/config.json`), which holds the store path.
 It doesn't create the data folder or its `profiles/` folder, unless the store itself goes there.
@@ -123,18 +141,7 @@ Every file in the store is plain markdown.
 You can edit it in any editor or open the store as an Obsidian vault.
 xref:internals/store.adoc[Store files] describes what each file holds.
 
-Want to see the result from your shell?
-The store CLI ships in the clone, so you can ask it directly.
-
-Check: in your cc-cfp clone, the store CLI prints one line of JSON with your store path and `"exists": true`.
-
-[source,bash]
-----
-python3 -I cfp/scripts/cfp_store.py config show
-----
-// expect: matches /"exists": true/
-
-The same line also names the config file it read (`config_file`), the file the next setup writes (`config_write_path`), the data folder (`data_dir`), your personal profiles folder (`user_profiles_dir`), and where the store path came from (`store_source`: `argument`, `environment`, `config`, or `default`).
+`config show` reports the config file it read, the file the next write goes to, the data folder, your personal profiles folder, the store, and where the store path came from: `argument`, `environment`, `config`, or `default`.
 
 [#where-cfp-keeps-its-files]
 == Where cfp keeps its files
@@ -158,14 +165,17 @@ Both follow the XDG Base Directory layout, and an environment variable can move 
 `cfp` finds the store in this order: `--store <path>` on a store CLI call, then the `CFP_STORE` environment variable, then the `store` entry in `config.json`, then the default `<data folder>/store`.
 The context hook and the store CLI use the same rules, so they always agree on the store.
 
+For an existing setup, nothing moves.
+When `CFP_CONFIG_DIR` isn't set and the config folder holds no `config.json`, cfp reads `~/.config/cc-cfp/config.json`, the location of earlier versions, so that file keeps working.
+Setup always writes to the config folder.
+
 These rules apply to the variables:
 
 * `XDG_CONFIG_HOME` and `XDG_DATA_HOME` are ignored when they're empty or not absolute.
 * `CFP_CONFIG_DIR`, `CFP_DATA_DIR`, and `CFP_STORE` count as unset when they're empty.
 A leading `~` is expanded.
 A value that is still relative makes every command that needs it fail with an error that names the variable, for example `CFP_STORE must be an absolute path, got 'talks'`.
-* When `CFP_CONFIG_DIR` isn't set and the config folder holds no `config.json`, cfp reads `~/.config/cc-cfp/config.json`, the location of earlier versions.
-Setup always writes to the config folder.
+When `CFP_STORE` is set and names another store than the one you choose, `/cfp:init` warns that the variable overrides the saved store in later sessions until you remove or change it.
 
 === Personal conference profiles
 
@@ -191,7 +201,7 @@ Once the store exists, `/cfp:init` shows you its current path and asks what you 
 * `re-run setup on it` asks the setup questions again to update your answers, and all your data is kept;
 * `use a different path` asks for a new path and runs the setup there.
 
-Run `/cfp:init` again after every plugin update, too.
+After a plugin update, run `/plugin marketplace update cc-rhuss-marketplace` and then `/cfp:init`.
 Your store keeps its own copy of the shipped profile.
 When the shipped one is newer, `/cfp:init` shows you the differences and offers to update your copy.
 xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] walks through that update.
@@ -214,6 +224,7 @@ With `--store`, `/cfp:init` takes that path without asking for one.
 ====
 Setting up a store writes its path to `config.json` in your config folder, so the second store is now your default.
 The next step makes your first store the default again.
+When `CFP_STORE` is set and names another store, `/cfp:init` warns that the variable overrides the saved store in later sessions until you remove or change it.
 ====
 
 . Start Claude Code without `CFP_STORE`, run `/cfp:init`, choose `use a different path`, and enter your first store's path.
@@ -230,29 +241,20 @@ CFP_STORE=~/cfp-store-2 claude
 +
 Check: `/cfp:init` in that session shows `cfp-store-2` as the current store path.
 Choose `keep it as it is` to leave it unchanged.
-+
-From your shell, in your cc-cfp clone, the store CLI finds the second store through the same variable.
-+
-Check: the JSON line shows the `cfp-store-2` path and `"exists": true`.
-+
-[source,bash]
-----
-CFP_STORE=~/cfp-store-2 python3 -I cfp/scripts/cfp_store.py config show
-----
-// expect: matches /cfp-store-2/ and matches /"exists": true/
 
 == When cfp's commands do nothing
 
 There are two ways this shows up.
 
 The `/cfp:` commands don't appear when you type `/`::
-A plugin you install from your shell loads the next time you start Claude Code or when you run `/reload-plugins` in an open session, so restart Claude Code or run `/reload-plugins`.
-If `claude plugin list` in your shell doesn't show `cfp@cc-cfp-marketplace`, run `make install` again in your clone.
+Check `claude plugin list` for `cfp@cc-rhuss-marketplace`.
+If it's missing, install the plugin again with `/plugin install cfp@cc-rhuss-marketplace`.
+In a development checkout, run `make install` again instead.
 
 A `/cfp:` command says the plugin seems not to be installed correctly, and stops::
 Every `/cfp:` prompt normally gets a block of context from cfp's prompt hook: the plugin's location, your store path, whether the store is set up, and today's date.
 When that block is missing, the hook didn't fire, and the command stops with this message.
-Run `make install` again in your clone.
+Install the plugin again from the marketplace, or run `make install` again in a development checkout.
 
 == Next steps
 
