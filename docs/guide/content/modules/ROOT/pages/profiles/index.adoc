@@ -1,9 +1,9 @@
 = How profiles work
 
 // Sources:
-// cfp:README.md:3,50-56,58-68
+// cfp:README.md:3,50-56,58-68,79
 // cfp:cfp/knowledge-base/guidance/profile-research.md:5,9-12,26,39,46,50-54,97,99
-// cfp:cfp/knowledge-base/profiles/kubecon/profile.md:5,239
+// cfp:cfp/knowledge-base/profiles/kubecon/profile.md:5,65-73,239
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:2-3,9
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-na-2026.md:2-3
 // cfp:cfp/knowledge-base/profiles/kubecon/examples/lf-sample-container-runtime.md:2-3
