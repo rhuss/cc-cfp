@@ -246,3 +246,73 @@ findings:
     gives value_to_community an empty limit confirmed from a screenshot and notes
     no character limit is shown.
   status: collected
+- id: UF-17
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: cfp/skills/_shared/preamble.md:22
+    quote: Tell the user the plugin seems not to be installed correctly (run `make
+      install` in the plugin repository) and stop.
+  summary: The preamble's missing-plugin recovery advice points marketplace users
+    at the development install command.
+  evidence: README.md:9-16 makes /plugin install cfp@cc-rhuss-marketplace the user
+    path; make install is development only (README.md:104-115).
+  status: collected
+- id: UF-18
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: cfp/scripts/cfplib/seeds.py:112-113
+    quote: a profile name starts with a letter or digit and uses only letters, digits,
+      '.', '_', and '-'
+  summary: The invalid-profile-name warning omits the '..' rule that check_id enforces.
+  evidence: cfp/scripts/cfplib/store.py:57 rejects any name containing '..', so a
+    folder such as a..b is skipped with a warning whose text suggests the name is
+    valid.
+  status: collected
+- id: UF-19
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: README.md:46
+    quote: '`CFP_CONFIG_DIR`, `CFP_DATA_DIR`, and `CFP_STORE` count as unset when
+      empty.'
+  summary: The README says empty CFP_* values count as unset; the code also treats
+    whitespace-only values as unset.
+  evidence: cfp/scripts/cfplib/paths.py:58-66 strips the value before the empty check;
+    specs/002-xdg-config-store/contracts/paths.md:7 already says 'Empty or whitespace-only'.
+  status: collected
+- id: UF-20
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: specs/002-xdg-config-store/contracts/cli.md:25
+    quote: Fails on an invalid `CFP_DATA_DIR`.
+  summary: The config init contract names only CFP_DATA_DIR, but the command also
+    fails on an invalid CFP_CONFIG_DIR.
+  evidence: cfp/scripts/cfp_store.py:334-349 fails on CFP_CONFIG_DIR too; cfp/scripts/cfplib/paths.py:134-149
+    raises from read_config.
+  status: collected
+- id: UF-21
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: README.md:62
+    quote: on later runs, the update of a shipped profile that a newer plugin version
+      brought
+  summary: The README describes the init update as shipped-profile only; the skill
+    and code also update personal seed profiles.
+  evidence: cfp/skills/init/SKILL.md:69 says the store keeps a copy of every seed
+    profile, shipped or personal; cfp/scripts/cfplib/seeds.py:300-394 covers both.
+  status: collected
+- id: UF-22
+  source: cfp
+  kind: doc-drift
+  locations:
+  - ref: README.md:68
+    quote: draft, ready, submitted, accepted, rejected, withdrawn, presented
+  summary: The README and the status skill list the proposal statuses in different
+    orders.
+  evidence: cfp/skills/status/SKILL.md:22 orders them draft, ready, submitted, accepted,
+    presented, rejected, withdrawn. Same set, different order.
+  status: collected
