@@ -7,7 +7,7 @@
 // cfp:cfp/knowledge-base/templates/profile.md:1-53
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:4,137-203
 // cfp:cfp/scripts/cfplib/profile.py:8-17,22-58,63-82,96-106,184-201,206,248-256,259,273-355
-// cfp:cfp/scripts/cfplib/store.py:71-72
+// cfp:cfp/scripts/cfplib/store.py:85-90
 // cfp:cfp/scripts/cfplib/review.py:9-13,48-54,73,91-115,135-141
 // cfp:cfp/scripts/cfplib/preflight.py:8-11,141-154,196-203,213-240,243-275
 // cfp:cfp/scripts/cfplib/proposals.py:10,232-256,270-277,280-292
