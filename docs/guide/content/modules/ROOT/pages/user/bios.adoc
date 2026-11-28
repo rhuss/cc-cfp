@@ -5,10 +5,12 @@
 // cfp:cfp/skills/bio/SKILL.md:3,10,12-26,30-39,41-62,64-72,74-76,78-105
 // cfp:cfp/scripts/cfplib/bios.py:5,21-39,63-68,85-122,141-146
 // cfp:cfp/scripts/cfplib/profile.py:36-38,254-256
-// cfp:cfp/scripts/cfplib/store.py:13-27,59-64
-// cfp:cfp/scripts/cfplib/config.py:132-133,162-166
-// cfp:cfp/skills/init/SKILL.md:18,30-34,46-55
-// cfp:cfp/scripts/cfp_store.py:96-103,297-303
+// cfp:cfp/scripts/cfplib/store.py:14-35,77-82
+// cfp:cfp/scripts/cfplib/store.py
+// cfp:cfp/scripts/cfplib/config.py:21-28,62-73
+// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/skills/init/SKILL.md:12-27,29-41,43-64
+// cfp:cfp/scripts/cfp_store.py:98-104,158-178,292-307,340-347
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:3,213-214
 // cfp:cfp/knowledge-base/templates/bio.md:1-9
 // cfp:cfp/knowledge-base/templates/resource.md:1-8
@@ -96,6 +98,7 @@ The draft has no superlatives and no lists, and it aims a little under the targe
 . Let the voice pass run.
 When the `prose:humanizer` skill from cc-prose is available, cfp runs it on the draft, with your voice profile when you've set one.
 Without it, cfp says "prose plugin not installed, skipping the voice pass" and keeps the draft.
+cc-prose owns the named voice profiles, and cfp stores only the name you pick.
 xref:user/review.adoc[Committee review and voice pass] covers the voice pass and voice profiles in more depth.
 
 . Decide what to do with it.
