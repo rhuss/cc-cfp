@@ -36,7 +36,7 @@ One talk serves several conferences, because the story is stored once and render
 The sources do not compare cfp with drafting in a plain chat session, so the card states cfp's properties and makes no comparison.
 
 **Status and limits.**
-cfp is at version 0.1.1 (on pages: the `cfp-version` baseline attribute) under the Apache-2.0 license and is installed from a local clone of its repository (`cfp:cfp/.claude-plugin/plugin.json:3,8`, `cfp:README.md:9-13`).
+cfp is at version 0.1.1 (on pages: the `cfp-version` baseline attribute) under the Apache-2.0 license and is installed from the cc-rhuss-marketplace (`cfp:cfp/.claude-plugin/plugin.json:3,8`, `cfp:README.md:9-16`).
 It ships one profile, KubeCon + CloudNativeCon. Any other conference needs a profile researched from its public pages, and a form behind a login needs screenshots (`cfp:README.md:3`, `cfp:cfp/skills/profile/SKILL.md:27`).
 The committee review is simulated by a language model that plays a reviewer, and cfp needs Claude Code and Python 3.10 or newer (`cfp:cfp/agents/committee-reviewer.md:10`, `cfp:README.md:15`).
 
