@@ -1,6 +1,6 @@
 # Contract: `cfplib/paths.py`
 
-All functions accept keyword `env` (mapping, default `os.environ`) and `home` (`Path`, default `Path.home()`). They never create folders.
+The resolver functions accept keyword `env` (mapping, default `os.environ`) and `home` (`Path`, default `Path.home()`). `legacy_config_file` takes only `home`, since the legacy location ignores every variable, and `store_initialized` takes only the store. No function creates folders.
 
 Common rules:
 

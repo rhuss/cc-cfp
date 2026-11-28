@@ -5,6 +5,8 @@ import os
 import subprocess
 import sys
 
+import pytest
+
 from conftest import CLI, SEED_DIR, TEMPLATES_DIR
 
 
@@ -285,3 +287,22 @@ def test_event_write_resets_approval_unless_json_says_otherwise(seeded_store, ru
 def test_invalid_today_is_usage_error(seeded_store, run_cli):
     result = run_cli("profile", "list", today="garbage", expect_ok=False)
     assert result.code == 2 and "ISO date" in result.data["error"]
+
+
+@pytest.mark.skipif(hasattr(os, "geteuid") and os.geteuid() == 0, reason="root ignores file permissions")
+def test_config_init_with_unreadable_config_fails_before_creating_the_store(tmp_home, tmp_path, run_cli):
+    config = tmp_home / ".config" / "cc-cfp" / "config.json"
+    config.parent.mkdir(parents=True)
+    config.write_text("{}", encoding="utf-8")
+    config.chmod(0)
+    store = tmp_path / "new-store"
+    try:
+        result = run_cli(
+            "config", "init", "--store", store, "--speaker-name", "A", "--seed-dir", SEED_DIR,
+            expect_ok=False, env=UNSET,
+        )
+    finally:
+        config.chmod(0o644)
+    assert result.code == 1 and result.data["ok"] is False
+    assert result.data["error"].startswith(f"cannot read the config file {config}:")
+    assert not store.exists()

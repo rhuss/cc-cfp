@@ -220,3 +220,18 @@ def test_non_cfp_prompt_yields_no_output(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
     assert run_hook(clean_env(home), prompt="hello") == ""
+
+
+@pytest.mark.skipif(hasattr(os, "geteuid") and os.geteuid() == 0, reason="root ignores file permissions")
+def test_unreadable_config_file_yields_store_error(tmp_path):
+    home = tmp_path / "home"
+    config = home / ".config" / "cc-cfp" / "config.json"
+    config.parent.mkdir(parents=True)
+    config.write_text('{"store": "/somewhere"}', encoding="utf-8")
+    config.chmod(0)
+    try:
+        context = context_of(run_hook(clean_env(home)))
+    finally:
+        config.chmod(0o644)
+    assert element(context, "store") == ""
+    assert element(context, "store-error").startswith(f"cannot read the config file {config}:")

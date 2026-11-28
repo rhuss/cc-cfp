@@ -589,3 +589,56 @@ def test_unreadable_personal_profiles_folder_keeps_shipped_seeds(tmp_path, monke
     entries, warnings = seeds.collect(SEED_DIR, user_dir)
     assert [(e["name"], e["source"]) for e in entries] == [("kubecon", "plugin")]
     assert warnings == [f"personal profiles in {user_dir} skipped: Permission denied"]
+
+
+@pytest.mark.skipif(hasattr(__import__("os"), "geteuid") and __import__("os").geteuid() == 0,
+                    reason="root ignores folder permissions")
+def test_collect_warns_about_personal_profiles_folder_it_cannot_reach(tmp_path):
+    locked = tmp_path / "locked"
+    user_dir = locked / "profiles"
+    user_seed(user_dir, "acme-summit")
+    locked.chmod(0)
+    try:
+        entries, warnings = seeds.collect(SEED_DIR, user_dir)
+    finally:
+        locked.chmod(0o755)
+    assert [e["name"] for e in entries] == ["kubecon"]
+    assert len(warnings) == 1 and warnings[0].startswith(f"personal profiles in {user_dir} skipped:")
+
+
+def test_failed_update_leaves_the_profile_outdated(seeded_store, monkeypatch):
+    diverge(seeded_store)
+    profile_md = store.profile_path(seeded_store, "kubecon")
+    before = profile_md.read_bytes()
+    real_save = frontmatter.save
+    written = []
+
+    def save(path, meta, body):
+        written.append(path.name)
+        if path.name != "profile.md" and len(written) == 2:
+            raise OSError(28, "No space left on device")
+        return real_save(path, meta, body)
+
+    monkeypatch.setattr(seeds.frontmatter, "save", save)
+    with pytest.raises(OSError):
+        seeds.update(seeded_store, SEED_DIR, "kubecon", all_files=True)
+    assert "profile.md" not in written  # profile.md is written last
+    assert profile_md.read_bytes() == before
+    monkeypatch.setattr(seeds.frontmatter, "save", real_save)
+    assert kubecon(seeds.status(seeded_store, SEED_DIR))["state"] == "outdated"
+
+
+@pytest.mark.skipif(hasattr(__import__("os"), "geteuid") and __import__("os").geteuid() == 0,
+                    reason="root ignores folder permissions")
+def test_collect_warns_about_personal_profile_it_cannot_read(tmp_path):
+    user_dir = tmp_path / "profiles"
+    user_seed(user_dir, "acme-summit")
+    locked = user_seed(user_dir, "beta-conf")
+    locked.chmod(0)
+    try:
+        entries, warnings = seeds.collect(SEED_DIR, user_dir)
+    finally:
+        locked.chmod(0o755)
+    assert [e["name"] for e in entries] == ["kubecon", "acme-summit"]
+    assert len(warnings) == 1
+    assert warnings[0].startswith(f"profile 'beta-conf' from {locked} skipped: cannot access {locked / 'profile.md'}:")

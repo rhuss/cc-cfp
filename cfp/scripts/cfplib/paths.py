@@ -19,8 +19,10 @@ config file, then ``<data folder>/store``. Resolution is lazy: it stops at
 the first step that yields a store, so a broken variable of a later step is
 never read.
 
-Every function takes ``env`` (default ``os.environ``) and ``home`` (default
-``Path.home()``) so tests can drive them without touching the real system.
+The resolver functions take ``env`` (default ``os.environ``) and ``home``
+(default ``Path.home()``) so tests can drive them without touching the real
+system. ``legacy_config_file`` takes only ``home``, since the legacy location
+ignores every variable, and ``store_initialized`` takes only the store.
 """
 
 import json
@@ -112,19 +114,37 @@ def _load_json_object(path):
     return data if isinstance(data, dict) else {}
 
 
+def _config_present(path):
+    """True when ``path`` exists, False when it or a parent folder does not.
+
+    Uses ``os.stat``, not ``Path.exists``: since Python 3.14 ``exists()``
+    hides a PermissionError as False, so a config folder the process cannot
+    enter would look empty and resolution would fall through to the legacy
+    file or the default store. Any other access error raises CfpError.
+    """
+    try:
+        os.stat(path)
+        return True
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError as error:
+        raise CfpError(f"cannot access the config file {path}: {error.strerror or error}") from None
+
+
 def read_config(env=None, home=None):
     """Return ``(data, read_path)`` for the config file in effect.
 
     ``read_path`` is None when no file was found. A file that exists but is
     malformed or holds no JSON object gives ``({}, path)``; it never leads to
-    the legacy fallback. A file that exists but cannot be read raises CfpError.
+    the legacy fallback. A file that exists but cannot be read, or that sits
+    in a folder the process cannot enter, raises CfpError.
     """
     path = config_file(env, home)
-    if path.exists():
+    if _config_present(path):
         return _load_json_object(path), path
     if _cfp_var("CFP_CONFIG_DIR", env, home) is None:
         legacy = legacy_config_file(home)
-        if legacy != path and legacy.exists():
+        if legacy != path and _config_present(legacy):
             return _load_json_object(legacy), legacy
     return {}, None
 

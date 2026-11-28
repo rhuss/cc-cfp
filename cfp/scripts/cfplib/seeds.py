@@ -13,6 +13,8 @@ of accepted proposals) are never read or written here.
 """
 
 import difflib
+import os
+import stat
 from pathlib import Path
 
 from cfplib import CfpError, frontmatter, store
@@ -26,8 +28,30 @@ DIFF_LABELS = {"plugin": "shipped", "user": "user"}
 SOURCE_NAMES = {"plugin": "shipped", "user": "personal"}
 
 
-def _profile_folders(seed_dir):
-    return [entry for entry in sorted(Path(seed_dir).iterdir()) if entry.is_dir() and (entry / PROFILE_FILE).is_file()]
+def _profile_folders(seed_dir, warnings=None):
+    """The folders of ``seed_dir`` that hold a ``profile.md``, sorted by name.
+
+    Checks ``profile.md`` with ``os.stat``, not ``Path.is_file``: since Python
+    3.14 ``is_file()`` hides a PermissionError as False, which would drop a
+    profile without a word. With a ``warnings`` list such a profile is skipped
+    with a warning; without one the access error raises CfpError.
+    """
+    folders = []
+    for entry in sorted(Path(seed_dir).iterdir()):
+        if not entry.is_dir():
+            continue
+        profile_md = entry / PROFILE_FILE
+        try:
+            if stat.S_ISREG(os.stat(profile_md).st_mode):
+                folders.append(entry)
+        except (FileNotFoundError, NotADirectoryError):
+            continue  # a folder without profile.md is not a profile
+        except OSError as error:
+            message = f"cannot access {profile_md}: {error.strerror or error}"
+            if warnings is None:
+                raise CfpError(message) from None
+            warnings.append(f"profile '{entry.name}' from {entry} skipped: {message}")
+    return folders
 
 
 def _seed_profiles(seed_dir):
@@ -60,11 +84,21 @@ def collect(plugin_dir, user_dir=None):
     if plugin_dir is not None:
         entries = [{"name": entry.name, "dir": entry, "source": "plugin"} for entry in _seed_profiles(plugin_dir)]
     warnings = []
-    if user_dir is not None and Path(user_dir).is_dir():
+    user_dir_present = False
+    if user_dir is not None:
+        # os.stat, not Path.is_dir: since Python 3.14 is_dir() hides a PermissionError as False,
+        # which would skip the personal profiles without a word.
+        try:
+            user_dir_present = stat.S_ISDIR(os.stat(user_dir).st_mode)
+        except (FileNotFoundError, NotADirectoryError):
+            pass
+        except OSError as error:
+            warnings.append(f"personal profiles in {user_dir} skipped: {error.strerror or error}")
+    if user_dir_present:
         index = {entry["name"]: i for i, entry in enumerate(entries)}
         folded = {entry["name"].lower(): entry["name"] for entry in entries}
         try:
-            folders = _profile_folders(user_dir)
+            folders = _profile_folders(user_dir, warnings)
         except OSError as error:
             # The personal source is optional: report it and keep the shipped seeds.
             warnings.append(f"personal profiles in {user_dir} skipped: {error.strerror or error}")
@@ -334,7 +368,9 @@ def update(store_path, seed_dir, profile_id, files=None, all_files=False, user_d
     # refuses the whole update instead of leaving it half applied.
     loaded = {rel: frontmatter.load(seed_profile_dir / rel) for rel in writes}
     updated, added = [], []
-    for rel in writes:
+    # profile.md carries the new seed_version, so it is written last: when an earlier write fails,
+    # the store copy keeps its old version and the next seed-status offers the update again.
+    for rel in writes[1:] + writes[:1]:
         meta, body = loaded[rel]
         target = target_dir / rel
         existed = target.is_file()
@@ -344,6 +380,8 @@ def update(store_path, seed_dir, profile_id, files=None, all_files=False, user_d
             meta["seed_version"] = str(meta.get("seed_version") or "")
         frontmatter.save(target, meta, body)
         (updated if existed else added).append(rel)
+    updated.sort(key=writes.index)
+    added.sort(key=writes.index)
     return {
         "profile": profile_id,
         "from_version": info["store_version"],

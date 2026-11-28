@@ -332,9 +332,10 @@ def user_seed_dir(args):
 
 
 def cmd_config_init(args):
-    # Fail on an invalid CFP_DATA_DIR or CFP_CONFIG_DIR before anything is written.
+    # Fail on an invalid CFP_DATA_DIR or CFP_CONFIG_DIR, or a config file that cannot be read,
+    # before anything is written: write_user_config reads the config again at the end.
     user_profiles_dir = user_seed_dir(args)
-    paths.config_file()
+    paths.read_config()
     store = config.resolve_store(getattr(args, "store", None))
     values = {
         "speaker_name": args.speaker_name,

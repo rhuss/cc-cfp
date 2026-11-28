@@ -22,7 +22,7 @@ If `<store-initialized>` is already `true`, show the current store path from `<s
 Otherwise pick a default:
 
 - Run `python3 -I "$PLUGIN_ROOT/scripts/cfp_store.py" config show` and take `store` from the result. It is an absolute path: `CFP_STORE` when set, else the `store` entry of the config file, else the neutral default `<data folder>/store` (for example `~/.local/share/cc-cfp/store`). On `"ok": false`, show the error (it names the environment variable to fix) and stop.
-- Use Glob on `~/Obsidian/*` (directories). For up to three vaults, sorted by name, add `~/Obsidian/<vault>/Talks` as further choices. Never make a vault the default; further vaults can be typed into the free-text option.
+- Use Glob on `~/Obsidian/*` (directories). For up to three vaults, sorted by name, add `~/Obsidian/<vault>/Talks` as further choices. Never make a discovered vault the default: the default is always the `store` from `config show`, which can itself be a vault path when `CFP_STORE` or the config file names one. Leave a vault choice out when it equals that default. Further vaults can be typed into the free-text option.
 
 Ask (AskUserQuestion): "Where should the store live?" with the default first, marked as recommended and shown as the full absolute path, then the vault choices. Do not list an "Other" option: the question tool adds a free-text option itself, and it allows at most four options. When no vault exists, add `choose another folder` as the second option and, when picked, ask for the path in free text. Expand `~`.
 
@@ -51,7 +51,7 @@ python3 -I "$PLUGIN_ROOT/scripts/cfp_store.py" config init \
   --review-rounds <n> --seed-dir "$PLUGIN_ROOT/knowledge-base/profiles"
 ```
 
-Omit `--speaker-company` and `--voice-profile` when empty. The command creates the store folder (with missing parents), `profiles/`, `talks/`, `proposals/`, `bios/`, `resources/`, writes `<store>/config.md`, saves the store path in the config file named by `config_write_path` in the result, and copies every seed profile that is not already in the store (seeded profiles are marked approved so drafting works immediately). Seeds come from the shipped profiles and from the user's personal profiles in `user_profiles_dir`; the command finds that folder itself, and a missing folder is fine. It never overwrites a profile that is already there; Step 6 handles those.
+Always pass `--speaker-company` and `--voice-profile`, with an empty string (`""`) when the value is empty: a left-out flag keeps the value saved by an earlier run, so only an empty string clears it. The command creates the store folder (with missing parents), `profiles/`, `talks/`, `proposals/`, `bios/`, `resources/`, writes `<store>/config.md`, saves the store path in the config file named by `config_write_path` in the result, and copies every seed profile that is not already in the store (seeded profiles are marked approved so drafting works immediately). Seeds come from the shipped profiles and from the user's personal profiles in `user_profiles_dir`; the command finds that folder itself, and a missing folder is fine. It never overwrites a profile that is already there; Step 6 handles those.
 
 Keep the `warnings` of the result for this run and show each one once. These kinds can appear:
 
@@ -77,7 +77,7 @@ The result has `seeds` and `warnings`. Show each entry of `warnings` that Step 5
 
 `seeds` has one entry per seed profile with `profile`, `state`, `store_version`, `seed_version`, `files`, `source` (`plugin` for a shipped profile, `user` for a personal one), and `seed_dir` (the folder it was read from). Act on `state`:
 
-- `missing`: nothing to do when Step 5 ran in this run (it copies missing profiles). When Step 5 did not run (the user chose `keep it as it is`), say that the `<profile>` profile from `seed_dir` is not in the store yet and that `re-run setup on it` copies it, for example after a skipped personal profile was fixed.
+- `missing`: nothing to do when Step 5 ran in this run (it copies missing profiles). When Step 5 did not run (the user chose `keep it as it is`), say that the `<profile>` profile from `seed_dir` is not in the store yet and that `re-run setup on it` copies it, for example after a skipped personal profile was fixed. Setup never copies into a profile folder that already exists, so when `<store>/profiles/<profile>` is there without a `profile.md`, a re-run leaves the profile missing: tell the user to move that folder aside (it keeps their files), re-run setup to copy the seed, and then copy back the files they still need.
 - `current`, `local`: nothing to do and nothing to say. (`local` means the store profile has no `seed_version`, so it was researched or written by hand, or seeded from a personal profile without `seed_version`, and is never replaced.)
 - `newer` with `source: plugin`: say in one line that the store's `<profile>` profile comes from a newer plugin version than the installed one.
 - `newer` with `source: user`: say in one line that the store copy's `seed_version` is higher than your profile's, so there is nothing to update.
@@ -116,7 +116,7 @@ What the update does and does not do, to tell the user before they choose:
 Print a short summary:
 
 - Store path (absolute)
-- Config file (`config_write_path` from Step 5, or `config_write_path` from `config show` when Step 1 kept the store)
+- Config file: `config_write_path` from Step 5, where the store path was just saved. When Step 1 kept the store, name the file `config show` read (`config_file`) and, when it differs (for example a legacy `~/.config/cc-cfp/config.json` read while `XDG_CONFIG_HOME` points elsewhere), also the file the next write goes to (`config_write_path`)
 - Personal profiles folder (`user_profiles_dir` from Step 5 or from `config show`): put personal conference profiles here
 - Seeded profiles (from `seeded_profiles` of Step 5), or "no new profiles seeded (already present)"
 - Seed profile updates applied or skipped in Step 6, with the versions and the source (shipped or personal)

@@ -46,6 +46,13 @@ def _snapshot(files):
             state[str(path)] = path.read_bytes()
         except FileNotFoundError:
             state[str(path)] = None
+        except OSError:
+            # An unreadable real config must not break every test; compare its metadata instead.
+            try:
+                info = os.stat(path)
+                state[str(path)] = ("stat", info.st_mode, info.st_size, info.st_mtime_ns)
+            except OSError as error:
+                state[str(path)] = ("error", error.errno)
     return state
 
 

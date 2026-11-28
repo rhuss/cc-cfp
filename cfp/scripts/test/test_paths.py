@@ -319,3 +319,24 @@ def test_unreadable_config_file_is_an_error_not_an_empty_config(tmp_path, monkey
     config.write_bytes(b"\xff not utf-8")
     monkeypatch.setattr(Path, "read_text", real_read_text)
     assert paths.read_config(env={}, home=home) == ({}, config)  # malformed stays an empty config
+
+
+@pytest.mark.skipif(hasattr(os, "geteuid") and os.geteuid() == 0, reason="root ignores folder permissions")
+@pytest.mark.parametrize("legacy", [False, True], ids=["xdg", "legacy"])
+def test_unsearchable_config_folder_is_an_error_not_a_missing_file(tmp_path, legacy):
+    """Since Python 3.14 Path.exists() returns False on a PermissionError; read_config must not rely on it."""
+    from cfplib import CfpError
+
+    home = tmp_path / "home"
+    env = {"XDG_CONFIG_HOME": str(tmp_path / "xdg")}
+    # The legacy case leaves $XDG_CONFIG_HOME/cc-cfp absent, so read_config reaches the legacy file.
+    folder = home / ".config" / "cc-cfp" if legacy else tmp_path / "xdg" / "cc-cfp"
+    folder.mkdir(parents=True)
+    (folder / "config.json").write_text('{"store": "/somewhere"}', encoding="utf-8")
+    folder.chmod(0)
+    try:
+        with pytest.raises(CfpError) as info:
+            paths.resolve_store(None, env=env, home=home)
+    finally:
+        folder.chmod(0o755)
+    assert str(info.value).startswith(f"cannot access the config file {folder / 'config.json'}:")
