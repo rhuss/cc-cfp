@@ -9,10 +9,10 @@ environment:
   digest: sha256:dea46a7cc383dfd5ee5561f635eda5c0875472eb59321e40cf2de829d568e372
   platform: linux/arm64
   source: cfp
-  source_commit: e0827543bca36eb6ca9ee87095f4584db5786264
+  source_commit: ea3f0a0913407b642253713c33e11b63b97b3173
 fingerprint: a0063e4cca1353eb
 capture_env: 4278a241e451
-captured_at: '2026-11-27T06:56:00Z'
+captured_at: '2026-11-28T21:24:20Z'
 redaction:
   rules:
   - home-path
