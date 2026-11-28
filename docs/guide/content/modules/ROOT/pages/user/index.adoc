@@ -9,7 +9,8 @@
 // cfp:cfp/scripts/cfplib/bios.py:5,21-39,85-122
 // cfp:cfp/scripts/cfplib/config.py:3,26-45
 // cfp:cfp/scripts/cfplib/lifecycle.py:90-119,122-137,166-169
-// cfp:cfp/skills/draft/SKILL.md:118,127
+// cfp:cfp/scripts/cfplib/pasteview.py:1
+// cfp:cfp/skills/draft/SKILL.md:118,127,151-168
 // cfp:cfp/skills/bio/SKILL.md:76,92
 // cfp:cfp/skills/committee-review/SKILL.md:12,28-34
 // prose:prose/skills/humanizer/SKILL.md:4-10
