@@ -11,9 +11,9 @@
 // cfp:cfp/scripts/cfplib/lifecycle.py:90-119,166-167
 // cfp:cfp/scripts/cfplib/profile.py:476-499
 // cfp:cfp/scripts/cfplib/proposals.py:85-105
-// cfp:cfp/skills/status/SKILL.md:46
+// cfp:cfp/skills/status/SKILL.md:46-47
 // cfp:cfp/scripts/cfp_store.py:2-9,70-72,242-243,583-584
-// cfp:README.md:63-67,72-86,88
+// cfp:README.md:20,63-67,72-86,88
 // prose:README.md:239-242
 // prose:prose/skills/humanizer/SKILL.md:5
 // prose:prose/docs/harnesses.md:31-34
