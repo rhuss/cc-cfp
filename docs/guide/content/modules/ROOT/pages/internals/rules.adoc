@@ -8,7 +8,7 @@
 // cfp:cfp/scripts/cfplib/text.py:6-52
 // cfp:cfp/scripts/cfplib/proposals.py:58-59,79-105,260-292
 // cfp:cfp/scripts/cfplib/counts.py:6-36
-// cfp:cfp/scripts/cfp_store.py:7-8,535-563
+// cfp:cfp/scripts/cfp_store.py:7-8,587-615
 // cfp:cfp/skills/_shared/preflight-checks.md:1-62
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:13-43,137-140,157-203
 
