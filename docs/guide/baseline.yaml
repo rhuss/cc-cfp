@@ -1,15 +1,16 @@
 # Pinned sources and change requests (the baseline). Written by tools/guide/fetch.py.
-captured: '2026-11-27'
+captured: '2026-11-28'
 sources:
-  - id: cfp
-    repo: rhuss/cc-cfp
-    ref: v0.1.1
-    commit: e0827543bca36eb6ca9ee87095f4584db5786264
-    attributes:
-      version: 0.1.1
-  - id: prose
-    repo: rhuss/cc-prose
-    ref: HEAD
-    commit: 8cb884b297e83e6002911c7cee8a0011fd016b31
-    attributes:
-      version: 1.2.0
+- id: cfp
+  repo: rhuss/cc-cfp
+  ref: v0.1.1
+  commit: ea3f0a0913407b642253713c33e11b63b97b3173
+  attributes:
+    version: 0.1.1
+  status: verified
+- id: prose
+  repo: rhuss/cc-prose
+  ref: HEAD
+  commit: 8cb884b297e83e6002911c7cee8a0011fd016b31
+  attributes:
+    version: 1.2.0
