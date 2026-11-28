@@ -5,19 +5,21 @@
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:2-34,39
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-na-2026.md:2-32,37
 // cfp:cfp/knowledge-base/profiles/kubecon/examples/lf-sample-container-runtime.md:2-7,11-13,23,27-36
-// cfp:cfp/scripts/cfplib/config.py:117-130,152-166
-// cfp:cfp/scripts/cfplib/seeds.py:3-8
+// cfp:cfp/scripts/cfplib/config.py:119-132
+// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/scripts/cfplib/seeds.py:7-12
 // cfp:cfp/scripts/cfplib/profile.py:36,63-82,254
 // cfp:cfp/scripts/cfplib/preflight.py:8-11,71-95,98-127,130-138,141-154,157-175,178-193,213-238
 // cfp:cfp/scripts/cfplib/lifecycle.py:122-131,168-169
 // cfp:cfp/scripts/cfplib/pasteview.py:19-25
 // cfp:cfp/scripts/cfplib/review.py:72
 // cfp:cfp/agents/committee-reviewer.md:34
-// cfp:cfp/skills/init/SKILL.md:51,54,58-60,67-72,76-78
+// cfp:cfp/skills/init/SKILL.md:51,54,67-69,78-85,89-94
 // cfp:cfp/skills/profile/SKILL.md:19,23,93,99,103
 // cfp:cfp/skills/draft/SKILL.md:49,110
 // cfp:cfp/scripts/test/test_seed_profile.py:6-13,18-23,34-43,49-56,62-69,73-75
-// cfp:README.md:63-71
+// cfp:README.md:88
+// cfp:README.md
 
 `cfp` ships one conference profile, for KubeCon + CloudNativeCon.
 `/cfp:init` copies it into your store already approved, together with two editions and one sample proposal, so you can draft for KubeCon right after setup without researching anything.
@@ -243,7 +245,7 @@ When `default_profile` in your config is empty, `/cfp:init` sets it to the first
 The `seed_version` tells cfp which shipped version your copy came from.
 A later plugin version can ship a newer profile with a higher `seed_version`.
 `/cfp:init` compares the two on every run and, when your copy is outdated, shows you the differences with both versions and asks before it replaces anything.
-A store profile without a `seed_version` was researched or written by hand and is never replaced.
+A store profile without a `seed_version` is never replaced: it was researched or written by hand, or seeded from a personal profile that has no `seed_version`.
 xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] walks you through that update.
 
 == Confirm the limits with screenshots
