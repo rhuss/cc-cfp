@@ -14,6 +14,7 @@
 // cfp:cfp/scripts/cfplib/preflight.py:157-193
 // cfp:cfp/skills/_shared/preamble.md:14,19,23
 // cfp:cfp/skills/draft/SKILL.md:22,36,143-145,155,222
+// cfp:cfp/skills/init/SKILL.md:12-41
 // cfp:cfp/skills/bio/SKILL.md:43-45
 // cfp:cfp/skills/committee-review/SKILL.md:81
 // cfp:cfp/scripts/cfplib/proposals.py:7,12-36,74-75,79-105,275,300,313-377
