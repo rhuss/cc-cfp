@@ -149,7 +149,7 @@ Seeds come from two places: the profiles the plugin ships, and your personal pro
 When its setup step runs, `/cfp:init` copies every seed profile that your store doesn't have yet, marks the copy approved, and keeps the `seed_version` from the seed's `profile.md`.
 It never overwrites a profile that's already there.
 
-A seed profile is exactly `profile.md`, `events/*.md`, and `examples/*.md`, and symlinked seed files and folders are skipped.
+A seed profile is exactly `profile.md`, `events/*.md`, and `examples/*.md`, and symlinked `events/` or `examples/` files and folders are skipped.
 A later version of a seed is marked by a higher `seed_version`.
 `seed_version` is an ISO date (`YYYY-MM-DD`), and cfp compares the two as text, so a later date is the newer profile.
 At this guide's baseline, the shipped KubeCon profile has `seed_version` `2026-10-11`.
@@ -175,7 +175,7 @@ It finds one of these states for each seed profile:
 
 |`missing`
 |Your store doesn't have the profile, shipped or personal.
-When the setup step ran in this session, it copies the missing seed.
+When the setup step ran in this session and that folder does not already exist, it copies the missing seed.
 When setup did not run because you chose `keep it as it is`, cfp says that the `<profile>` profile from its `seed_dir` is not in the store yet and that `re-run setup on it` copies it.
 When the store already has a `profiles/<profile>` folder without a `profile.md`, neither setup nor a re-run copies the seed: cfp tells you to move that folder aside, re-run setup, and copy back the files you still need.
 
