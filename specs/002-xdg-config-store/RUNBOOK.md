@@ -166,8 +166,9 @@ mkdir -p specs/002-xdg-config-store/.walkthrough/h/d/.local/share/cc-cfp/profile
 
 1. In a terminal, create two vault folders: `mkdir -p specs/002-xdg-config-store/.walkthrough/h/d/Obsidian/private specs/002-xdg-config-store/.walkthrough/h/d/Obsidian/work`.
 2. Install the plugin under that HOME: `HOME="$PWD/specs/002-xdg-config-store/.walkthrough/h/d" make install`.
-3. Start Claude Code with that HOME and without path overrides from your shell: `env -u CFP_STORE -u CFP_CONFIG_DIR -u CFP_DATA_DIR -u XDG_CONFIG_HOME -u XDG_DATA_HOME HOME="$PWD/specs/002-xdg-config-store/.walkthrough/h/d" claude` (log in if asked).
-4. Run `/cfp:init`, choose "re-run setup" or follow the prompts, and accept defaults.
+3. Remove the store and the config file that Step 7 created, so `/cfp:init` asks where the store should live (re-running setup on an existing store never asks that question). The personal profiles from Step 7 stay, so the clash still appears: `rm -rf specs/002-xdg-config-store/.walkthrough/h/d/.local/share/cc-cfp/store specs/002-xdg-config-store/.walkthrough/h/d/.config/cc-cfp`.
+4. Start Claude Code with that HOME and without path overrides from your shell: `env -u CFP_STORE -u CFP_CONFIG_DIR -u CFP_DATA_DIR -u XDG_CONFIG_HOME -u XDG_DATA_HOME HOME="$PWD/specs/002-xdg-config-store/.walkthrough/h/d" claude` (log in if asked).
+5. Run `/cfp:init` and accept the defaults.
 
 **What you should see:** the store question offers the absolute `.../h/d/.local/share/cc-cfp/store` first (recommended), then `.../Obsidian/private/Talks` and `.../Obsidian/work/Talks`, plus free text. The `kubecon` clash warning appears exactly once in the run. The final report names the config file and the personal profiles folder.
 
