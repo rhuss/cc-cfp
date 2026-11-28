@@ -7,8 +7,9 @@ claims:
       The user config ~/.config/cc-cfp/config.json (its default location; CFP_CONFIG_DIR or
       XDG_CONFIG_HOME move it) holds {"store": path}, the path of the store.
     sources:
-      - "cfp:cfp/scripts/cfplib/config.py"
-      - "cfp:cfp/scripts/cfplib/paths.py"
+      - "cfp:cfp/scripts/cfplib/config.py:32-40"
+      - "cfp:cfp/scripts/cfplib/paths.py:78-89"
+      - "cfp:specs/002-xdg-config-store/contracts/paths.md:9,14-15"
   - id: user-config-to-store
     kind: connects
     elements: [a_ucfg_store]
@@ -17,7 +18,8 @@ claims:
       CFP_STORE environment variable, which take precedence); without one, it uses the default
       store <data folder>/store.
     sources:
-      - "cfp:cfp/scripts/cfplib/paths.py"
+      - "cfp:cfp/scripts/cfplib/paths.py:17-20,175-193"
+      - "cfp:specs/002-xdg-config-store/contracts/paths.md:20-23"
   - id: store-frame
     kind: contains
     elements: [fr_store, fr_store_title, config, talk, proposal, bio, resource, fr_prof, a_prop_talk, a_prop_outing, a_prop_event, a_prop_example, a_prop_bio, a_prop_res]
@@ -25,21 +27,21 @@ claims:
       The store folder holds config.md and five folders: profiles, talks, proposals, bios, and
       resources.
     sources:
-      - "cfp:README.md:47-57"
-      - "cfp:cfp/scripts/cfplib/config.py:15"
+      - "cfp:README.md:74-84"
+      - "cfp:cfp/scripts/cfplib/config.py:21"
   - id: store-sub
     kind: label
     elements: [fr_store_sub]
     text: "Every store file is plain markdown with YAML front matter and may be edited by hand as long as the front matter stays valid."
     sources:
-      - "cfp:README.md:45,59"
+      - "cfp:README.md:72,86"
   - id: config-md
     kind: label
     elements: [config]
     text: "config.md holds the speaker settings: speaker name, company, voice profile, review rounds, default profile."
     sources:
-      - "cfp:README.md:49"
-      - "cfp:cfp/scripts/cfplib/config.py:16-22"
+      - "cfp:README.md:76"
+      - "cfp:cfp/scripts/cfplib/config.py:22-28"
   - id: profiles-frame
     kind: contains
     elements: [fr_prof, fr_prof_title, profile, event, example, a_event_profile]
@@ -47,56 +49,56 @@ claims:
       A profile family folder profiles/<family>/ holds profile.md, the event overrides in
       events/, and the calibration examples in examples/.
     sources:
-      - "cfp:README.md:50-52"
-      - "cfp:cfp/scripts/cfplib/store.py:67-80"
+      - "cfp:README.md:77-79"
+      - "cfp:cfp/scripts/cfplib/store.py:85-98"
   - id: profile
     kind: label
     elements: [profile]
     text: "profile.md holds the session types, form fields with limits, rubric, rules, and rejection reasons."
     sources:
-      - "cfp:README.md:50"
-      - "cfp:cfp/scripts/cfplib/store.py:67-72"
+      - "cfp:README.md:77"
+      - "cfp:cfp/scripts/cfplib/store.py:89-90"
   - id: event
     kind: label
     elements: [event]
     text: "events/<event>.md holds the per-edition overrides: dates, tracks, submission limit, session type variations."
     sources:
-      - "cfp:README.md:51"
-      - "cfp:cfp/scripts/cfplib/store.py:75-76"
+      - "cfp:README.md:78"
+      - "cfp:cfp/scripts/cfplib/store.py:93-94"
   - id: example
     kind: label
     elements: [example]
     text: "examples/<id>.md holds calibration examples (accepted texts, official samples)."
     sources:
-      - "cfp:README.md:52"
-      - "cfp:cfp/scripts/cfplib/store.py:79-80"
+      - "cfp:README.md:79"
+      - "cfp:cfp/scripts/cfplib/store.py:97-98"
   - id: talk
     kind: label
     elements: [talk]
     text: "talks/<talk>.md is the conference-independent story."
     sources:
-      - "cfp:README.md:53"
+      - "cfp:README.md:80"
       - "cfp:cfp/scripts/cfplib/talks.py:5-6"
   - id: proposal
     kind: label
     elements: [proposal]
     text: "proposals/<event>--<talk>.md is one talk rendered for one event."
     sources:
-      - "cfp:README.md:54"
-      - "cfp:cfp/scripts/cfplib/store.py:55-56"
+      - "cfp:README.md:81"
+      - "cfp:cfp/scripts/cfplib/store.py:69-74"
   - id: bio
     kind: label
     elements: [bio]
     text: "bios/<name>.md holds one bio variation (name, emphasis, target length, text)."
     sources:
-      - "cfp:README.md:55"
+      - "cfp:README.md:82"
       - "cfp:cfp/scripts/cfplib/bios.py:21-39"
   - id: resource
     kind: label
     elements: [resource]
     text: "resources/<id>.md holds one speaker resource (recording, repository, blog, session, publication, other) with title and link."
     sources:
-      - "cfp:README.md:56"
+      - "cfp:README.md:83"
       - "cfp:cfp/scripts/cfplib/bios.py:5,85-122"
   - id: proposal-to-talk
     kind: connects
@@ -105,7 +107,7 @@ claims:
       The proposal id joins the event id and the talk id, and the proposal front matter names the
       talk; there is one proposal per talk and event pair.
     sources:
-      - "cfp:cfp/scripts/cfplib/store.py:55-56"
+      - "cfp:cfp/scripts/cfplib/store.py:73-74"
       - "cfp:cfp/scripts/cfplib/proposals.py:151-154,159-162"
   - id: proposal-to-event
     kind: connects
@@ -114,7 +116,7 @@ claims:
       The proposal id joins the event id and the talk id, and the proposal front matter names the
       event (and its profile family).
     sources:
-      - "cfp:cfp/scripts/cfplib/store.py:55-56"
+      - "cfp:cfp/scripts/cfplib/store.py:73-74"
       - "cfp:cfp/scripts/cfplib/proposals.py:151-154,159-162"
   - id: event-overrides-profile
     kind: connects
