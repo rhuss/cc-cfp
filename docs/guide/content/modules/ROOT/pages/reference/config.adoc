@@ -1,13 +1,18 @@
 = Configuration and proposal lifecycle
 
 // Sources:
-// cfp:cfp/scripts/cfplib/config.py
-// cfp:cfp/scripts/cfplib/paths.py
-// cfp:cfp/scripts/cfplib/seeds.py
+// cfp:cfp/scripts/cfplib/paths.py:1-30,58-93,134-196
 // cfp:specs/002-xdg-config-store/contracts/paths.md
-// cfp:README.md:25,29,61
-// cfp:cfp/scripts/cfp_store.py:93-105,287-309
-// cfp:cfp/scripts/cfplib/preflight.py:157-175,178-181
+// cfp:cfp/scripts/cfplib/config.py:22-29,32-40,43-45,62-73,96-104,107-169
+// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/scripts/cfplib/seeds.py:72-133,136-152
+// cfp:cfp/scripts/cfplib/seeds.py
+// cfp:cfp/scripts/cfplib/store.py:55-59
+// cfp:cfp/scripts/cfplib/store.py
+// cfp:cfp/scripts/cfp_store.py:99-108,292-325,328-331,337-349,389-400
+// cfp:README.md:28,32,45-48,52-56,72
+// cfp:cfp/scripts/cfplib/preflight.py:157-193
+// cfp:cfp/skills/_shared/preamble.md:14,19,23
 // cfp:cfp/skills/draft/SKILL.md:22,36,143-145,155,222
 // cfp:cfp/skills/bio/SKILL.md:43-45
 // cfp:cfp/skills/committee-review/SKILL.md:81
@@ -110,6 +115,7 @@ It points a session at a second store without rewriting `config.json`, and the c
 |===
 
 `config show` reports which step won as `store_source`: `argument`, `environment`, `config`, or `default`.
+`config init` warns when `CFP_STORE` names another store than the one it saved, because later sessions without `--store` use `CFP_STORE`.
 xref:overview/install.adoc[Install and first run] has a walkthrough for a second store with `CFP_STORE`.
 
 == Personal profiles
@@ -119,7 +125,8 @@ xref:overview/install.adoc[Install and first run] has a walkthrough for a second
 A missing folder is an empty source; cfp never creates it.
 
 * A personal profile with the name of a shipped one replaces it, and each of these commands returns a warning that names both folders.
-* A folder whose name is not a valid profile id (letters, digits, `.`, `_`, `-`, starting with a letter or digit) is skipped with a warning.
+* A folder whose name is not a valid profile id (letters, digits, `.`, `_`, `-`, starting with a letter or digit, and without `..`) is skipped with a warning.
+* A folder whose name differs from a shipped profile only in case is skipped with a warning, because on APFS or NTFS both spellings are one folder.
 * `config init` skips a personal profile whose `profile.md` can't be read and returns a warning that names the file; `profile seed-status` reports it as `unreadable`.
 * The store copy is made of regular files: a symlinked `profile.md` or profile folder is copied by content, and symlinked `events/` or `examples/` folders and symlinked files in them are skipped.
 * `seed_version` is an ISO date (`YYYY-MM-DD`), compared as text.
