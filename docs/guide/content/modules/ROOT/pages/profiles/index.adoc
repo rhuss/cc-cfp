@@ -1,23 +1,23 @@
 = How profiles work
 
 // Sources:
-// cfp:README.md:3,45,50-52
+// cfp:README.md:3,50-56,58-68
 // cfp:cfp/knowledge-base/guidance/profile-research.md:5,9-12,26,39,46,50-54,97,99
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:5,239
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:2-3,9
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-na-2026.md:2-3
 // cfp:cfp/knowledge-base/profiles/kubecon/examples/lf-sample-container-runtime.md:2-3
-// cfp:cfp/scripts/cfplib/store.py:67-80
+// cfp:cfp/scripts/cfplib/store.py:85-98
 // cfp:cfp/scripts/cfplib/profile.py:8-19,22-57,60-82,184-201,204-261,361-388,505-510
 // cfp:cfp/scripts/cfplib/proposals.py:144-149
 // cfp:cfp/scripts/cfplib/review.py:16,55-57,74
 // cfp:cfp/scripts/cfplib/pasteview.py:8-25,60-64
-// cfp:cfp/scripts/cfplib/config.py:117-129,152-160
-// cfp:cfp/scripts/cfp_store.py:320-325
+// cfp:cfp/scripts/cfplib/config.py:119-132
+// cfp:cfp/scripts/cfp_store.py:331-352
 // cfp:cfp/skills/profile/SKILL.md:3,18-21,29-40,59,61,65,75-82,103,121-140
 // cfp:cfp/skills/draft/SKILL.md:49,115
 // cfp:cfp/skills/committee-review/SKILL.md:12
-// cfp:cfp/skills/init/SKILL.md:51,54,58-60
+// cfp:cfp/skills/init/SKILL.md:43-64
 // url:https://code.claude.com/docs/en/overview
 
 `cfp` is a plugin for Claude Code, an AI-powered coding assistant, and it drafts conference talk proposals and speaker bios with you, using reusable conference profiles.
@@ -54,6 +54,12 @@ profiles/kubecon/events/kubecon-eu-2027.md
 profiles/kubecon/events/kubecon-na-2026.md
 profiles/kubecon/examples/lf-sample-container-runtime.md
 ----
+
+The shipped profile is not the only seed source.
+`/cfp:init` also copies the personal profiles you keep in `<data folder>/profiles/<id>/`, in the same format as the shipped KubeCon folder: a `profile.md` with optional `events/` and `examples/`.
+cfp never creates that folder.
+When a personal profile has the name of a shipped one, it replaces the shipped profile, and cfp shows the clash warning only once per run of `/cfp:init`.
+Raise the `seed_version` date in `profile.md` when you change a personal profile, and `/cfp:init` offers the update.
 
 To get the form of one edition, cfp merges the event onto its profile:
 
