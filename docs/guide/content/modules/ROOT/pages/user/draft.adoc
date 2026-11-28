@@ -86,7 +86,7 @@ What if the edition you're aiming for isn't in the list?
 `cfp` offers two ways to add it without leaving the draft:
 
 * *Research.* cfp runs the `cfp:profile` skill with `refresh <profile> --event <id or URL>`, which writes the edition's override with `approved: false` and asks you to approve it section by section.
-xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] explains that review.
+xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] explains that review.
 * *Manual entry.* cfp asks you, one question at a time, for the edition's name, location, start and end dates, CFP open and close dates, notification date, tracks, and submission limit.
 An edition you enter by hand counts as approved.
 
@@ -302,13 +302,13 @@ Or run `/cfp:draft` and pick "Existing talk" in Step 3.
 `cfp` tells you which step it resumes at and why before it asks the next question.
 
 Want to see your open drafts from your shell?
-The store CLI ships in your cc-cfp clone.
+Run the plugin's store CLI, with the installed cfp folder in place of `<plugin-root>`:
 
-Check: in your cc-cfp clone, the list of draft proposals includes Ada's proposal.
+Check: the list of draft proposals includes Ada's proposal.
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py proposal list --status draft
+python3 -I <plugin-root>/scripts/cfp_store.py proposal list --status draft
 ----
 // expect: contains "kubecon-eu-2027--safe-node-drains"
 

@@ -10,7 +10,7 @@
 * xref:profiles/index.adoc[Conference profiles]
 ** xref:profiles/kubecon.adoc[The shipped KubeCon profile]
 ** xref:profiles/new.adoc[Research a new conference]
-** xref:profiles/refresh.adoc[Refresh a profile and update shipped ones]
+** xref:profiles/refresh.adoc[Refresh a profile and update seed profiles]
 ** xref:profiles/second-conference.adoc[A second conference: what changes]
 * Internals
 ** xref:internals/architecture.adoc[Architecture]

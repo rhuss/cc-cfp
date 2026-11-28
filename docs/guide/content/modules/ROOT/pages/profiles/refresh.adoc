@@ -1,4 +1,4 @@
-= Refresh a profile and update shipped ones
+= Refresh a profile and update seed profiles
 
 // Sources:
 // cfp:README.md:16,28,30,41,50-56,65,70-84,90-92
@@ -265,6 +265,8 @@ Look at the `-` lines in particular: whatever you edited by hand in a changed fi
 --
 `update everything shown`::: Takes `profile.md` and every changed or missing file.
 Files with the state `unreadable` cannot be taken and stay out.
+Because the update makes the store copy current, a file it left out is not offered again.
+To take it, choose `skip`, fix the seed file, and run `/cfp:init` again.
 `cfp` offers this answer only when a file other than `profile.md` is changed or missing.
 `update the profile only`::: Replaces `profile.md`, and the other files stay as they are.
 `skip`::: Nothing changes.
@@ -291,6 +293,6 @@ grep seed_version ~/.local/share/cc-cfp/store/profiles/kubecon/profile.md
 === What happens to skipped files
 
 After `update the profile only`, your copy counts as current, and cfp doesn't offer the skipped files again.
-Their seed versions stay readable in the folder cfp read them from: the plugin's own `knowledge-base/profiles/<profile>/` for a shipped seed, or your personal profiles folder for a personal one.
+Their seed copies stay readable in the folder cfp read them from: the plugin's own `knowledge-base/profiles/<profile>/` for a shipped seed, or your personal profiles folder for a personal one.
 
 After `skip`, your copy stays as it is, and the next `/cfp:init` run offers the update again.

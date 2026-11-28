@@ -45,6 +45,7 @@ A marketplace is a catalog of plugins that Claude Code can install from.
 Choose *Install for you (user scope)*, which enables cfp in every project on this machine.
 +
 Check: Claude Code's plugin list includes cfp.
+In a shell, run `claude plugin list`:
 +
 [source,bash]
 ----
@@ -90,6 +91,7 @@ make install
 ----
 
 Run `make install` again after each change.
+The plugin loads on the next start of Claude Code, or after `/reload-plugins` in an open session.
 
 == Set up your store
 
@@ -212,7 +214,7 @@ Once the store exists, `/cfp:init` shows you its current path and asks what you 
 After a plugin update, run `/plugin marketplace update cc-rhuss-marketplace` and then `/cfp:init`.
 Your store keeps its own copy of the shipped profile.
 When the shipped one is newer, `/cfp:init` shows you the differences and offers to update your copy.
-xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] walks through that update.
+xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] walks through that update.
 
 == A second store with CFP_STORE
 
@@ -256,7 +258,7 @@ There are two ways this shows up.
 
 The `/cfp:` commands don't appear when you type `/`::
 Check `claude plugin list` for `cfp@cc-rhuss-marketplace`.
-If it's missing, install the plugin again with `/plugin install cfp@cc-rhuss-marketplace`.
+If it's missing, install the plugin again with `/plugin install cfp@cc-rhuss-marketplace` and choose *Install for you (user scope)* again.
 In a development checkout, run `make install` again instead.
 
 A `/cfp:` command says the plugin seems not to be installed correctly, and stops::
@@ -268,4 +270,4 @@ Install the plugin again from the marketplace, or run `make install` again in a 
 
 * xref:user/index.adoc[Using cfp] explains the ideas behind every page and your path through the user guide.
 * xref:user/draft.adoc[Draft a proposal] takes you from a talk idea to a filled-in conference form.
-* After a plugin update, xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] explains how the shipped profile in your store gets updated.
+* After a plugin update, xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] explains how the shipped profile in your store gets updated.

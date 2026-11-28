@@ -125,7 +125,7 @@ It reports, among other things, a field or rule without an id, an id used twice,
 For the event it also reports an empty track list (the track checks can't run without one) and a date that isn't an ISO date.
 When something's wrong, cfp shows you the problems before it fixes them.
 
-When cfp writes these files again later, the profile keeps its approval and a rewritten event takes its approval from the data cfp writes, as xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] shows.
+When cfp writes these files again later, the profile keeps its approval and a rewritten event takes its approval from the data cfp writes, as xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] shows.
 
 == When nothing is public
 

@@ -141,13 +141,13 @@ The speaker bio is counted against the profile's bio limit, 500 characters with 
 When a profile says the form has no speaker bio (`bio_on_form: false`), a stored bio snapshot is still counted, but it gets no limit and the status `not-on-form`.
 
 Want to see the raw counts?
-The store CLI ships in your cc-cfp clone.
+Run the plugin's store CLI, with the installed cfp folder in place of `<plugin-root>`:
 
-Check: in your cc-cfp clone, the counts for Ada's proposal include the list of required fields that are still empty.
+Check: the counts for Ada's proposal include the list of required fields that are still empty.
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py count --proposal kubecon-eu-2027--safe-node-drains
+python3 -I <plugin-root>/scripts/cfp_store.py count --proposal kubecon-eu-2027--safe-node-drains
 ----
 // expect: contains "missing_required"
 
@@ -249,14 +249,14 @@ The reviewer-only "Value to the community" field has 295 characters and no limit
 After the last field, the paste view ends with a speaker bio section: its heading names the bio variation when one is set, followed by the count label, the flags, and the text.
 When the form has no speaker bio, that section is left out entirely, because there's nothing to paste.
 
-To see the paste view again later, print it directly with the store CLI's `pasteview` command from your cc-cfp clone.
+To see the paste view again later, print it directly with the store CLI's `pasteview` command, with the installed cfp folder in place of `<plugin-root>`.
 `/cfp:draft --proposal <id>` reaches the paste view only when no earlier step has missing data; otherwise it resumes at that step.
 
 Check: the paste view of Ada's proposal starts with its heading.
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py pasteview --proposal kubecon-eu-2027--safe-node-drains --format markdown
+python3 -I <plugin-root>/scripts/cfp_store.py pasteview --proposal kubecon-eu-2027--safe-node-drains --format markdown
 ----
 // expect: contains "# Paste view: kubecon-eu-2027--safe-node-drains"
 

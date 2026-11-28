@@ -58,7 +58,7 @@ To pick up a new release later, run `/plugin marketplace update cc-rhuss-marketp
 
 |no argument, new store
 |Proposes the store that cfp resolves without `--store`, as an absolute path and as the first, recommended choice: `CFP_STORE` when set, else the store in the config file, else `<data folder>/store` (by default `~/.local/share/cc-cfp/store`).
-An Obsidian vault is never the default.
+A discovered vault is never the default.
 When `~/Obsidian/<vault>` folders exist, the `Talks` folders of up to three vaults, sorted by name, are further choices.
 The question tool adds a free-text option itself; when no vault choice remains, cfp adds `choose another folder` and asks for the path in free text.
 The config folder is `CFP_CONFIG_DIR`, else `$XDG_CONFIG_HOME/cc-cfp`, else `~/.config/cc-cfp`, and setup writes the store path to `config.json` there.
@@ -81,7 +81,7 @@ xref:overview/install.adoc#where-cfp-keeps-its-files[Where cfp keeps its files] 
 |On an initialized store: asks for a new path, then for the settings.
 |===
 
-Explained in xref:overview/install.adoc[Install and first run] and xref:profiles/refresh.adoc[Refresh a profile and update shipped ones].
+Explained in xref:overview/install.adoc[Install and first run] and xref:profiles/refresh.adoc[Refresh a profile and update seed profiles].
 
 [#draft]
 == /cfp:draft
@@ -191,7 +191,7 @@ The skill accepts `--event` and `--screenshots` with `new` as well, and `--event
 `--screenshots` takes a comma-separated list of image paths.
 Images pasted into the conversation count as screenshots too.
 
-Explained in xref:profiles/new.adoc[Research a new conference], xref:profiles/refresh.adoc[Refresh a profile and update shipped ones], and xref:profiles/index.adoc[How profiles work].
+Explained in xref:profiles/new.adoc[Research a new conference], xref:profiles/refresh.adoc[Refresh a profile and update seed profiles], and xref:profiles/index.adoc[How profiles work].
 
 [#check]
 == /cfp:check

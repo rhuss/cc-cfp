@@ -57,7 +57,7 @@ profiles/kubecon/examples/lf-sample-container-runtime.md
 
 The shipped profile is not the only seed source.
 `/cfp:init` also copies the personal profiles you keep in `<data folder>/profiles/<id>/`, in the same format as the shipped KubeCon folder: a `profile.md` with optional `events/` and `examples/`.
-cfp never creates that folder.
+`cfp` never creates that folder.
 When a personal profile has the name of a shipped one, it replaces the shipped profile, and cfp shows the clash warning only once per run of `/cfp:init`.
 Raise the `seed_version` date in `profile.md` when you change a personal profile, and `/cfp:init` offers the update.
 
@@ -174,5 +174,5 @@ Leave out `--event`, and the tracks part says "no event chosen".
 
 . xref:profiles/kubecon.adoc[The shipped KubeCon profile]: what the KubeCon + CloudNativeCon profile contains and which of its limits a screenshot confirmed.
 . xref:profiles/new.adoc[Research a new conference]: build a profile for another conference with `/cfp:profile new`, from its public CFP pages and screenshots of its form.
-. xref:profiles/refresh.adoc[Refresh a profile and update shipped ones]: add a new edition with `/cfp:profile refresh`, and take in a newer shipped profile after a plugin update with `/cfp:init`.
+. xref:profiles/refresh.adoc[Refresh a profile and update seed profiles]: add a new edition with `/cfp:profile refresh`, and take in a newer shipped profile after a plugin update with `/cfp:init`.
 . xref:profiles/second-conference.adoc[A second conference: what changes]: what's different when your next conference isn't KubeCon + CloudNativeCon, and what cfp does about each difference.

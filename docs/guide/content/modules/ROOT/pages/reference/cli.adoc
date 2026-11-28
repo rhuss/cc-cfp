@@ -24,7 +24,7 @@
 
 `cfp/scripts/cfp_store.py` is the single CLI entry point for the cfp store.
 cfp's skills run every deterministic operation through it and never edit store files directly.
-You can also run it yourself from a clone of cc-cfp.
+You can also run it yourself; the plugin root is the installed cfp folder, in place of `<plugin-root>`.
 xref:internals/architecture.adoc[Architecture] explains why the skills go through the CLI.
 This page lists every group, subcommand, and option, and the top-level keys each call returns.
 
@@ -32,7 +32,7 @@ This page lists every group, subcommand, and option, and the top-level keys each
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py <group> <subcommand> [options]
+python3 -I <plugin-root>/scripts/cfp_store.py <group> <subcommand> [options]
 ----
 
 A skill runs the same script as `python3 -I "$PLUGIN_ROOT/scripts/cfp_store.py"`.
@@ -96,7 +96,7 @@ Check: `config show` on a directory that is not a store reports it as missing an
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py config show --store /tmp/cfp-no-store; echo "exit=$?"
+python3 -I <plugin-root>/scripts/cfp_store.py config show --store /tmp/cfp-no-store; echo "exit=$?"
 ----
 // expect: matches /"exists": false/ and contains "exit=0"
 
@@ -104,7 +104,7 @@ Check: any other subcommand on that directory is a domain error.
 
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py profile list --store /tmp/cfp-no-store; echo "exit=$?"
+python3 -I <plugin-root>/scripts/cfp_store.py profile list --store /tmp/cfp-no-store; echo "exit=$?"
 ----
 // expect: contains "store not initialized" and contains "exit=1"
 

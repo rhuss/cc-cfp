@@ -90,13 +90,13 @@ Say the committee turns her practice proposal down on 2026-12-07, the notificati
 +
 Check: `cfp` shows the old status `submitted`, the new status `rejected`, and the date 2026-12-07.
 
-. Look at the result from your cc-cfp clone with the store CLI.
+. Look at the result with the plugin's store CLI, with the installed cfp folder in place of `<plugin-root>`.
 +
 Check: Ada's proposal is listed among the rejected proposals.
 +
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py proposal list --status rejected
+python3 -I <plugin-root>/scripts/cfp_store.py proposal list --status rejected
 ----
 // expect: contains "kubecon-eu-2027--safe-node-drains"
 

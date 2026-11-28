@@ -189,13 +189,13 @@ It ends with the hint that `/cfp:draft --proposal kubecon-eu-2027--safe-node-dra
 If the proposal has no drafted fields yet, cfp shows the error and stops instead.
 
 . A round you run on its own is recorded like any other.
-List the stored rounds from your cc-cfp clone:
+List the stored rounds with the plugin's store CLI, with the installed cfp folder in place of `<plugin-root>`:
 +
 Check: the review history of the proposal contains your round with the reviewer's advisory verdict.
 +
 [source,bash]
 ----
-python3 -I cfp/scripts/cfp_store.py review history --proposal kubecon-eu-2027--safe-node-drains
+python3 -I <plugin-root>/scripts/cfp_store.py review history --proposal kubecon-eu-2027--safe-node-drains
 ----
 // expect: contains "reviewer_verdict"
 

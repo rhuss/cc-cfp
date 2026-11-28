@@ -246,7 +246,7 @@ The `seed_version` tells cfp which shipped version your copy came from.
 A later plugin version can ship a newer profile with a higher `seed_version`.
 `/cfp:init` compares the two on every run and, when your copy is outdated, shows you the differences with both versions and asks before it replaces anything.
 A store profile without a `seed_version` is never replaced: it was researched or written by hand, or seeded from a personal profile that has no `seed_version`.
-xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] walks you through that update.
+xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] walks you through that update.
 
 == Confirm the limits with screenshots
 
@@ -267,4 +267,4 @@ Screenshots of the form are how you confirm the title limit and keep the other l
 Check: cfp reads each screenshot and presents the event's sections one at a time, with field overrides among them, and asks you to approve, edit, or re-research each.
 Every limit a screenshot confirms is marked `screenshot`, with `screenshot:<file name>` as its source.
 
-xref:profiles/refresh.adoc[Refresh a profile and update shipped ones] covers the full refresh, including what happens when a screenshot contradicts a public page.
+xref:profiles/refresh.adoc[Refresh a profile and update seed profiles] covers the full refresh, including what happens when a screenshot contradicts a public page.
