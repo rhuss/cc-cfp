@@ -3,7 +3,7 @@
 // Sources:
 // cfp:cfp/.claude-plugin/plugin.json:1-16
 // cfp:.claude-plugin/marketplace.json:1-22
-// cfp:Makefile:3-4,7-9,11-22,24-30,32-47
+// cfp:Makefile:3-4,7-9,11-22,24-30,32-47,54-58
 // cfp:cfp/hooks.json:1-16
 // cfp:cfp/hooks/scripts/context-hook.py
 // cfp:cfp/scripts/cfplib/paths.py
@@ -15,14 +15,17 @@
 // cfp:cfp/commands/profile.md:1-6
 // cfp:cfp/commands/status.md:1-6
 // cfp:cfp/skills/init/SKILL.md:1-6,10
-// cfp:cfp/skills/_shared/preamble.md:3,5-20,22-36,38-47
+// cfp:cfp/skills/_shared/preamble.md:3,5-24,26-40,42-47
+// cfp:cfp/skills/_shared/preamble.md
 // cfp:cfp/skills/_shared/preflight-checks.md:3,9-14,41,49,54
 // cfp:cfp/skills/check/SKILL.md:38
 // cfp:cfp/skills/draft/SKILL.md:151-168,182
-// cfp:cfp/scripts/cfp_store.py:1-9,67-70,78-79,582-603
+// cfp:cfp/scripts/cfp_store.py:1-9,70-72,80-81
+// cfp:cfp/scripts/cfp_store.py
 // cfp:cfp/skills/committee-review/SKILL.md:10,14,16-34,36-47,49-57
 // cfp:cfp/agents/committee-reviewer.md:1-6,14,27
-// cfp:README.md:5,15,17,29,40,59,77-88
+// cfp:README.md:5,9-16,18,20,32,67,86
+// cfp:README.md
 // cfp:cfp/requirements-dev.txt:1
 // url:https://code.claude.com/docs/en/plugins/overview.md
 // url:https://code.claude.com/docs/en/hooks.md
@@ -78,9 +81,12 @@ The manifest names the plugin `cfp`, carries version {cfp-version} and the Apach
 
 A marketplace, in Claude Code's terms, is a repository or directory with a `.claude-plugin/marketplace.json` file that lists plugins and where to fetch each one.
 The repository root is such a marketplace.
-Its `marketplace.json` calls it `cc-cfp-marketplace`, describes it as a local development marketplace, and lists exactly one plugin, `cfp`, with the source `./cfp`.
-Claude Code installs plugins from a marketplace by name, such as `commit-commands@claude-plugins-official`, and the Makefile installs `cfp@cc-cfp-marketplace`.
-xref:overview/install.adoc[Install and first run] shows what `make install` does step by step.
+Its `marketplace.json` calls it `cc-cfp-marketplace`, describes it as the local development marketplace that `make install` uses, and lists exactly one plugin, `cfp`, with the source `./cfp`.
+The description also names the user install, `cfp@cc-rhuss-marketplace`, and the Makefile help calls `install` a development target.
+Claude Code installs plugins from a marketplace by name, such as `commit-commands@claude-plugins-official`.
+`make install` adds this checkout as the local marketplace and installs `cfp@cc-cfp-marketplace` from it, for development.
+Users install `cfp@cc-rhuss-marketplace` from the cc-rhuss marketplace instead.
+xref:overview/install.adoc[Install and first run] shows both install paths step by step.
 
 == The prompt hook and the context block
 
@@ -105,6 +111,7 @@ The plugin directory, computed from the script's own location.
 `store`::
 The store as the store CLI resolves it without `--store`: the `CFP_STORE` environment variable when it is set, else the `store` key in `config.json` in the config folder, else the default `<data folder>/store`.
 The hook puts `<plugin-root>/scripts` on `sys.path` and imports `cfplib.paths`, the module the CLI uses too, so both always agree on the store.
+On success the value is never empty, because the resolver falls back to the default `<data folder>/store`.
 When resolution fails, for example because `CFP_STORE` holds a relative path, the value is empty and a fifth element, `store-error`, carries the message.
 The hook still succeeds, and the skill shows the error and stops.
 
@@ -124,13 +131,13 @@ The skills see a block in this shape:
 <plugin-root>/path/to/installed/cfp</plugin-root>
 <store>/path/to/store</store>
 <store-initialized>true|false</store-initialized>
-<store-error>only when the store could not be resolved</store-error>
+<store-error>only when the store could not be resolved or its config.md could not be accessed</store-error>
 <today>2026-10-09</today>
 </cfp-context>
 ----
 
 The script's own documentation states that it never exits non-zero for a `/cfp:` prompt.
-A missing or malformed config file simply leads to the default store.
+A missing or malformed config file leads to the default store.
 When resolution reaches an invalid `CFP_STORE`, `CFP_CONFIG_DIR`, or `CFP_DATA_DIR`, the store path is empty and `<store-error>` carries the message instead of a failed hook.
 Resolution stops at the first step that yields a store, so a valid `CFP_STORE` hides a broken `CFP_CONFIG_DIR` or `CFP_DATA_DIR`.
 A store whose `config.md` can't be accessed, for example because of folder permissions or a symlink loop, is reported the same way with a `cannot access` message.
@@ -182,9 +189,14 @@ Rules they all need sit once in `skills/_shared/preamble.md`, and every skill st
 . Take `PLUGIN_ROOT`, `STORE`, and today's date from the `<cfp-context>` block, and pass that date as `--today` where a subcommand accepts it.
 . If the block is missing, the hook didn't fire.
 The skill says that the plugin seems not to be installed correctly, points to `make install`, and stops.
+. If `<store-error>` is present, the skill shows its text and stops.
+When the message names `CFP_STORE`, `CFP_CONFIG_DIR`, or `CFP_DATA_DIR`, the skill adds a hint to fix or unset that variable.
+When it says a `config.md` cannot be accessed, it adds a hint to check that path.
+It never offers `/cfp:init` here, because init would fail the same way.
 . If the store isn't initialized and the skill isn't `cfp:init`, the skill offers to run `/cfp:init` first.
+On yes, it runs `/cfp:init`, then `config show`, and takes the store path from the result, because you may have chosen another path during setup.
 
-xref:overview/install.adoc[Install and first run] covers the second case from your side.
+xref:overview/install.adoc[Install and first run] covers the missing-context case from your side.
 
 The rest of the preamble fixes how a skill calls the store CLI and how it talks to you.
 It asks one question at a time.
