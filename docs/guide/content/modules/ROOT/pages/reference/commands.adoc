@@ -8,7 +8,7 @@
 // cfp:cfp/commands/profile.md:3,6
 // cfp:cfp/commands/check.md:3,6
 // cfp:cfp/commands/status.md:3,6
-// cfp:cfp/skills/init/SKILL.md:1-6,12-27
+// cfp:cfp/skills/init/SKILL.md:1-6,12-27,43-64
 // cfp:cfp/skills/draft/SKILL.md:4,22,26-28,36,59-64
 // cfp:cfp/skills/bio/SKILL.md:4,16-26
 // cfp:cfp/skills/profile/SKILL.md:4,16-23
@@ -44,6 +44,8 @@ The argument line under each command below is its argument hint, which Claude Co
 
 First-use setup and seed profile copy.
 On later runs, it updates the store's copy when the shipped profile is newer or a personal profile's `seed_version` was raised.
+When `CFP_STORE` overrides the saved store, cfp warns and tells you to remove or change the variable if the chosen path should win.
+When `CFP_STORE` is not an absolute path, cfp warns and tells you to fix or unset it, because later commands fail until then.
 
 To pick up a new release later, run `/plugin marketplace update cc-rhuss-marketplace` and then `/cfp:init`.
 
