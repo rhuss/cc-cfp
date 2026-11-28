@@ -13,7 +13,7 @@
 // cfp:cfp/scripts/cfplib/counts.py:13-35
 // cfp:cfp/scripts/cfplib/lifecycle.py:10-13,29,39-55,161-162
 // cfp:cfp/scripts/cfplib/pasteview.py:8-25,28-82,85-115
-// cfp:cfp/scripts/cfp_store.py:3-8,222-227,512-517
+// cfp:cfp/scripts/cfp_store.py:3-8,227-232,564-569
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:157-203,213-214
 // cfp:cfp/skills/status/SKILL.md:37-52
 // visual:paste-view
