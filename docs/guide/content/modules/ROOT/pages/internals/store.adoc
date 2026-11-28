@@ -1,9 +1,10 @@
 = Store files
 
 // Sources:
-// cfp:README.md:43-61
-// cfp:cfp/scripts/cfplib/store.py:9-41,47-80,101-122,125-134
-// cfp:cfp/scripts/cfplib/config.py:3,15-23,26-55,72-102,132-145
+// cfp:README.md:28-32,38-48,70-88
+// cfp:cfp/scripts/cfplib/store.py:10-11,14-35,55-59,65-98,119-140
+// cfp:cfp/scripts/cfplib/store.py
+// cfp:cfp/scripts/cfplib/config.py:3-6,21-29,32-40,43-45,62-73,76-93,148-167
 // cfp:cfp/knowledge-base/templates/profile.md:1-53
 // cfp:cfp/knowledge-base/templates/event.md:1-20
 // cfp:cfp/knowledge-base/templates/example.md:1-17
@@ -17,10 +18,10 @@
 // cfp:cfp/scripts/cfplib/bios.py:5,11-18,21-39,52-60,85-122
 // cfp:cfp/scripts/cfplib/lifecycle.py:59-74,90-119,128-134
 // cfp:cfp/scripts/cfplib/review.py:158
-// cfp:cfp/scripts/cfplib/frontmatter.py:1-13,31,34-49,309-324,463-531,550-568
+// cfp:cfp/scripts/cfplib/frontmatter.py:1-13,29,32-47,307-322,461-529,535-550
 // cfp:cfp/scripts/cfplib/preflight.py:70-94,206-209
-// cfp:cfp/scripts/cfp_store.py:374-381,398-399,409-423
-// cfp:cfp/skills/_shared/preamble.md:24
+// cfp:cfp/scripts/cfp_store.py:426-428,445-447,461-463,490-492
+// cfp:cfp/skills/_shared/preamble.md:28,38
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:47,56,65
 
 Your store is a folder of markdown files, each with YAML front matter.
@@ -30,7 +31,7 @@ For what talks, proposals, and profiles mean, start with xref:user/index.adoc[Us
 
 == The layout
 
-image::store-model.svg["Your store: config.md, talks, proposals, bios, and resources in blue, and a profile folder with profile.md, events, and examples in orange; a proposal links to its talk and its event by id, keeps a bio snapshot, references resources by id, and an event overrides its profile; a config file in your home directory holds the store path",role=expand]
+image::store-model.svg["Your store: config.md, talks, proposals, bios, and resources in blue, and a profile folder with profile.md, events, and examples in orange; a proposal links to its talk and its event by id, keeps a bio snapshot, references resources by id, and an event overrides its profile; a config file in the config folder holds the store path, ~/.config/cc-cfp/config.json by default",role=expand]
 
 The README lists the layout like this:
 
@@ -48,7 +49,7 @@ The README lists the layout like this:
 ----
 
 `config init`, the CLI call behind `/cfp:init`, creates the store folder, the five folders `profiles`, `talks`, `proposals`, `bios`, and `resources`, and `config.md`.
-`cfp` finds the store through the user config `config.json` in the config folder (by default `~/.config/cc-cfp/config.json`), which holds `{"store": path}`.
+`cfp` finds the store through the user config `config.json` in the config folder: `CFP_CONFIG_DIR` if set, else `$XDG_CONFIG_HOME/cc-cfp`, else `~/.config/cc-cfp`; the file holds `{"store": path}`.
 `--store` on a CLI call and the `CFP_STORE` environment variable both take precedence over that file.
 Without any of them, the store is `<data folder>/store`, by default `~/.local/share/cc-cfp/store`.
 xref:reference/config.adoc#store-resolution[Configuration] covers the file, the folders, and the variables.
@@ -346,9 +347,7 @@ In the body, only `## ` headings start a section.
 Text before the first one is a preamble, which cfp keeps when it rewrites the body.
 
 Writes are atomic.
-`cfp` writes a hidden temporary file next to the target and renames it over the target.
-When the target is a symlink, cfp resolves it first, so the real file receives the write.
-When the target exists, the new file keeps its permission bits.
+`cfp` writes a temporary file and then renames it.
 
 == Editing by hand
 
