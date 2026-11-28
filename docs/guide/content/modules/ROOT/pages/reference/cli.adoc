@@ -1,11 +1,10 @@
 = Store CLI
 
 // Sources:
-// cfp:cfp/scripts/cfp_store.py:1-9,39-41,67-70,76-267,273-281
-// cfp:cfp/scripts/cfp_store.py:287-309,315-368,374-423,429-502,508-517,523-563,569-576,582-603
-// cfp:cfp/skills/_shared/preamble.md:22-36
-// cfp:cfp/scripts/cfplib/config.py:15-28,39-45,48-69,106-169
-// cfp:cfp/scripts/cfplib/store.py:55-56
+// cfp:cfp/scripts/cfp_store.py
+// cfp:cfp/skills/_shared/preamble.md:26-40
+// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/scripts/cfplib/store.py:73-74
 // cfp:cfp/scripts/cfplib/profile.py:19,135-178,204-261,361-373,391-440,446-499
 // cfp:cfp/scripts/cfplib/seeds.py
 // cfp:cfp/scripts/cfplib/paths.py
