@@ -2,15 +2,13 @@
 
 // Sources:
 // cfp:cfp/scripts/cfp_store.py:1-9,41-43,70-72,78-272,278-286
-// cfp:cfp/scripts/cfp_store.py:292-356,362-420,426-475,481-554,560-569
-// cfp:cfp/scripts/cfp_store.py
+// cfp:cfp/scripts/cfp_store.py:292-356,362-420,426-475,481-554,560-569,575-655
 // cfp:cfp/skills/_shared/preamble.md:26-40
-// cfp:cfp/scripts/cfplib/config.py:21-29,32-40,43-59
-// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/scripts/cfplib/config.py:21-29,32-40,43-59,96-205
 // cfp:cfp/scripts/cfplib/store.py:73-74
 // cfp:cfp/scripts/cfplib/profile.py:19,135-178,204-261,361-373,391-440,446-499
-// cfp:cfp/scripts/cfplib/seeds.py
-// cfp:cfp/scripts/cfplib/paths.py
+// cfp:cfp/scripts/cfplib/seeds.py:72-152,155-394
+// cfp:cfp/scripts/cfplib/paths.py:58-89,134-210
 // cfp:specs/002-xdg-config-store/contracts/cli.md
 // cfp:cfp/scripts/cfplib/bios.py:5,11-68,85-146
 // cfp:cfp/scripts/cfplib/talks.py:5-18,29-104,107-157

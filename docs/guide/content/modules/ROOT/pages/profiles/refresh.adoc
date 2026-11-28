@@ -2,16 +2,13 @@
 
 // Sources:
 // cfp:README.md:16,28,30,41,50-56,65,70-84,90-92
-// cfp:README.md
 // cfp:cfp/skills/profile/SKILL.md:3,10,19,23,25-27,93,97,99,101-103,105-115,119
 // cfp:cfp/scripts/cfplib/profile.py:361-373,432-434
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:6
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:9
 // cfp:cfp/scripts/cfplib/config.py:119-132
-// cfp:cfp/skills/init/SKILL.md:12-27,43-64,67-110
-// cfp:cfp/skills/init/SKILL.md
-// cfp:cfp/scripts/cfplib/seeds.py:1-30,31-56,57-135,136-193
-// cfp:cfp/scripts/cfplib/seeds.py
+// cfp:cfp/skills/init/SKILL.md:12-27,43-64,67-126
+// cfp:cfp/scripts/cfplib/seeds.py:1-30,31-56,57-135,136-193,331-353,367-394
 // cfp:cfp/scripts/cfp_store.py:389-400
 
 A profile you approved once doesn't stay right forever.

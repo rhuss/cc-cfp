@@ -2,8 +2,7 @@
 
 // Sources:
 // cfp:README.md:28-32,38-48,70-88
-// cfp:cfp/scripts/cfplib/store.py:10-11,14-35,55-59,65-98,119-140
-// cfp:cfp/scripts/cfplib/store.py
+// cfp:cfp/scripts/cfplib/store.py:10-11,14-35,55-59,65-98,119-140,143-152
 // cfp:cfp/scripts/cfplib/config.py:3-6,21-29,32-40,43-45,62-73,76-93,148-167
 // cfp:cfp/scripts/cfplib/paths.py:78-89
 // cfp:cfp/knowledge-base/templates/profile.md:1-53
@@ -17,7 +16,7 @@
 // cfp:cfp/scripts/cfplib/talks.py:5-18,31-34,37-47,80-82,88-104,119-123
 // cfp:cfp/scripts/cfplib/proposals.py:7-36,74-76,114-130,144-170,267-276,295-311,313-376,380-384
 // cfp:cfp/scripts/cfplib/bios.py:5,11-18,21-39,52-60,85-122
-// cfp:cfp/scripts/cfplib/lifecycle.py:59-74,90-119,128-134
+// cfp:cfp/scripts/cfplib/lifecycle.py:59-74,90-119,122-137,168-169
 // cfp:cfp/scripts/cfplib/review.py:158
 // cfp:cfp/scripts/cfplib/frontmatter.py:1-13,29,32-47,307-322,461-529,535-550
 // cfp:cfp/scripts/cfplib/fsutil.py:8-31

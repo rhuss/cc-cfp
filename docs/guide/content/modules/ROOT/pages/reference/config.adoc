@@ -3,12 +3,9 @@
 // Sources:
 // cfp:cfp/scripts/cfplib/paths.py:1-30,58-93,134-196
 // cfp:specs/002-xdg-config-store/contracts/paths.md
-// cfp:cfp/scripts/cfplib/config.py:22-29,32-40,43-45,62-73,96-104,107-169
-// cfp:cfp/scripts/cfplib/config.py
-// cfp:cfp/scripts/cfplib/seeds.py:72-133,136-152
-// cfp:cfp/scripts/cfplib/seeds.py
-// cfp:cfp/scripts/cfplib/store.py:55-59
-// cfp:cfp/scripts/cfplib/store.py
+// cfp:cfp/scripts/cfplib/config.py:22-29,32-40,43-45,62-73,96-104,107-205
+// cfp:cfp/scripts/cfplib/seeds.py:72-133,136-152,300-394
+// cfp:cfp/scripts/cfplib/store.py:55-59,119-140
 // cfp:cfp/scripts/cfp_store.py:99-108,292-325,328-331,337-349,389-400
 // cfp:README.md:28,32,45-48,52-56,72
 // cfp:cfp/scripts/cfplib/preflight.py:157-193

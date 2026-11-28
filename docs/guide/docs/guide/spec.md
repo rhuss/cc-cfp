@@ -13,20 +13,20 @@ The same talk usually goes to more than one conference, and every conference has
 
 **Outcome.**
 At the end you have every field of the conference's form drafted, counted against its limit, checked against the conference's rules, and scored by a simulated program committee, shown in one paste view that lists the fields in form order (`cfp:README.md:5`, `cfp:cfp/skills/draft/SKILL.md:208-214`).
-You paste the texts into the conference site yourself, because cfp never submits anything (`cfp:README.md:5`, `cfp:cfp/skills/_shared/preamble.md:45`).
-The talk's story, your bios, and every proposal stay in a folder of plain markdown files, ready for the next conference (`cfp:README.md:43-59`).
+You paste the texts into the conference site yourself, because cfp never submits anything (`cfp:README.md:5`, `cfp:cfp/skills/_shared/preamble.md:49`).
+The talk's story, your bios, and every proposal stay in a folder of plain markdown files, ready for the next conference (`cfp:README.md:70-84`).
 
 **Components.**
 
 - cfp: a plugin for Claude Code that drafts conference talk proposals and speaker bios in a guided conversation, using a stored description of each conference's form and rules (`cfp:README.md:3`, `cfp:cfp/.claude-plugin/plugin.json:2-4`).
-- Claude Code: the program cfp runs in. You type cfp's commands there and answer its questions (`cfp:README.md:3,15`, `cfp:cfp/skills/_shared/preamble.md:40`). Its own definition comes from Anthropic's public documentation, cited as `url:https://code.claude.com/docs/en/overview` (decision 2 below); the page writer fetches that page and defines Claude Code only from what it states.
-- Conference profile: cfp's stored description of one conference, with its session types, form fields and limits, the reviewers' scoring criteria, and its rules (`cfp:README.md:50`, `cfp:cfp/knowledge-base/guidance/profile-research.md:5`).
+- Claude Code: the program cfp runs in. You type cfp's commands there and answer its questions (`cfp:README.md:3,18`, `cfp:cfp/skills/_shared/preamble.md:44`). Its own definition comes from Anthropic's public documentation, cited as `url:https://code.claude.com/docs/en/overview` (decision 2 below); the page writer fetches that page and defines Claude Code only from what it states.
+- Conference profile: cfp's stored description of one conference, with its session types, form fields and limits, the reviewers' scoring criteria, and its rules (`cfp:README.md:77`, `cfp:cfp/knowledge-base/guidance/profile-research.md:5`).
 - KubeCon + CloudNativeCon: the conference whose profile ships with cfp, so a first proposal can start right after installation (`cfp:README.md:3`).
-- cc-prose: a separate plugin with writing skills. cfp uses one of them, the humanizer, which rewrites a text to remove the typical signs of AI-generated writing (`prose:README.md:3`, `prose:prose/skills/humanizer/SKILL.md:4-10`). It is optional: without it cfp skips that step (`cfp:README.md:17`).
+- cc-prose: a separate plugin with writing skills. cfp uses one of them, the humanizer, which rewrites a text to remove the typical signs of AI-generated writing (`prose:README.md:3`, `prose:prose/skills/humanizer/SKILL.md:4-10`). It is optional: without it cfp skips that step (`cfp:README.md:20`).
 
 **Fit.**
-You type a `/cfp:` command in Claude Code, and the command starts a guided conversation that asks one question at a time (`cfp:cfp/commands/draft.md:1-6`, `cfp:cfp/skills/_shared/preamble.md:40`).
-Everything that must be exact (reading and writing the files, counting characters, evaluating rules, changing a proposal's status) is done by a script that the conversation calls, not by the language model (`cfp:cfp/skills/_shared/preamble.md:24`, `cfp:README.md:88`).
+You type a `/cfp:` command in Claude Code, and the command starts a guided conversation that asks one question at a time (`cfp:cfp/commands/draft.md:1-6`, `cfp:cfp/skills/_shared/preamble.md:44`).
+Everything that must be exact (reading and writing the files, counting characters, evaluating rules, changing a proposal's status) is done by a script that the conversation calls, not by the language model (`cfp:cfp/skills/_shared/preamble.md:28`, `cfp:README.md:120`).
 The simulated committee review runs as a separate reviewer that sees only a packet with the drafted fields and the conference's scoring criteria, and the optional voice pass hands the texts to cc-prose's humanizer (`cfp:cfp/skills/committee-review/SKILL.md:28-34`, `cfp:cfp/skills/draft/SKILL.md:151-168`).
 
 **Why this combination.**
@@ -38,7 +38,7 @@ The sources do not compare cfp with drafting in a plain chat session, so the car
 **Status and limits.**
 cfp is at version 0.1.1 (on pages: the `cfp-version` baseline attribute) under the Apache-2.0 license and is installed from the cc-rhuss-marketplace (`cfp:cfp/.claude-plugin/plugin.json:3,8`, `cfp:README.md:9-16`).
 It ships one profile, KubeCon + CloudNativeCon. Any other conference needs a profile researched from its public pages, and a form behind a login needs screenshots (`cfp:README.md:3`, `cfp:cfp/skills/profile/SKILL.md:27`).
-The committee review is simulated by a language model that plays a reviewer, and cfp needs Claude Code and Python 3.10 or newer (`cfp:cfp/agents/committee-reviewer.md:10`, `cfp:README.md:15`).
+The committee review is simulated by a language model that plays a reviewer, and cfp needs Claude Code and Python 3.10 or newer (`cfp:cfp/agents/committee-reviewer.md:10`, `cfp:README.md:18`).
 
 ## Purpose
 

@@ -1,12 +1,12 @@
 = What cfp does
 
 // Sources:
-// cfp:README.md:3,5,9-16,18,20,58-68,70-86
+// cfp:README.md:3,5,9-16,18,20,58-68,70-86,120
 // cfp:cfp/.claude-plugin/plugin.json:2-4,8
 // cfp:cfp/knowledge-base/guidance/profile-research.md:5,26,39-48
 // cfp:cfp/skills/_shared/preflight-checks.md:39-54
 // cfp:cfp/knowledge-base/profiles/kubecon/profile.md:46-73,137-141,157-203,219
-// cfp:cfp/skills/_shared/preamble.md:28,44
+// cfp:cfp/skills/_shared/preamble.md:28,44,49
 // cfp:cfp/commands/draft.md:1-6
 // cfp:cfp/hooks.json:4-12
 // cfp:cfp/hooks/scripts/context-hook.py:57-74

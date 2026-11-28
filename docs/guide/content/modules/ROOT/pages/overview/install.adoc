@@ -1,12 +1,10 @@
 = Install and first run
 
 // Sources:
-// cfp:README.md:7-20,22-32,34-56,58-68,70-88
-// cfp:README.md
+// cfp:README.md:7-20,22-32,34-56,58-68,70-88,106-118
 // cfp:Makefile:3-4,11-30,53-58
-// cfp:cfp/skills/init/SKILL.md:12-64
-// cfp:cfp/skills/init/SKILL.md
-// cfp:cfp/scripts/cfplib/config.py:32-45,107-117
+// cfp:cfp/skills/init/SKILL.md:12-64,114-126
+// cfp:cfp/scripts/cfplib/config.py:32-45,107-117,148-205
 // cfp:cfp/skills/_shared/preamble.md:7-24
 // cfp:cfp/scripts/cfp_store.py:294-307,311-325,331-350
 // cfp:cfp/hooks/scripts/context-hook.py:8-12,38-54

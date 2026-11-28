@@ -8,8 +8,7 @@
 // cfp:cfp/scripts/cfplib/counts.py:13-23
 // cfp:cfp/scripts/cfplib/pasteview.py:40-43,53-74
 // cfp:cfp/scripts/cfplib/review.py:9-13,16,23-35,55-58,63-73,82-83,135-141
-// cfp:cfp/scripts/cfplib/seeds.py:64-70
-// cfp:cfp/scripts/cfplib/seeds.py
+// cfp:cfp/scripts/cfplib/seeds.py:64-70,203-237
 // cfp:README.md:52-56
 // cfp:cfp/scripts/cfplib/config.py:119-132
 // cfp:cfp/scripts/cfplib/lifecycle.py:77-87,95-116

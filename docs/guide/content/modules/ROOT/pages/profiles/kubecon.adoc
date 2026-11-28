@@ -5,8 +5,7 @@
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:2-34,39
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-na-2026.md:2-32,37
 // cfp:cfp/knowledge-base/profiles/kubecon/examples/lf-sample-container-runtime.md:2-7,11-13,23,27-36
-// cfp:cfp/scripts/cfplib/config.py:119-132
-// cfp:cfp/scripts/cfplib/config.py
+// cfp:cfp/scripts/cfplib/config.py:119-132,170-179
 // cfp:cfp/scripts/cfplib/seeds.py:7-12
 // cfp:cfp/scripts/cfplib/profile.py:36,63-82,254
 // cfp:cfp/scripts/cfplib/preflight.py:8-11,71-95,98-127,130-138,141-154,157-175,178-193,213-238
@@ -18,8 +17,7 @@
 // cfp:cfp/skills/profile/SKILL.md:19,23,93,99,103
 // cfp:cfp/skills/draft/SKILL.md:49,110
 // cfp:cfp/scripts/test/test_seed_profile.py:6-13,18-23,34-43,49-56,62-69,73-75
-// cfp:README.md:88
-// cfp:README.md
+// cfp:README.md:88,90-98
 
 `cfp` ships one conference profile, for KubeCon + CloudNativeCon.
 `/cfp:init` copies it into your store already approved, together with two editions and one sample proposal, so you can draft for KubeCon right after setup without researching anything.
