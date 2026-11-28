@@ -6,7 +6,7 @@
 // cfp:cfp/scripts/cfplib/proposals.py:7,21,79-91,93-105,181-210
 // cfp:cfp/scripts/cfplib/lifecycle.py:7-18,20-27,29,39-55,58-74,90-119,122-137,140-179
 // cfp:cfp/scripts/cfplib/preflight.py:71-78
-// cfp:cfp/scripts/cfp_store.py:3-8,188-190,257-263
+// cfp:cfp/scripts/cfp_store.py:3-8,193-195,262-268
 // cfp:cfp/skills/draft/SKILL.md:200-206
 // cfp:cfp/knowledge-base/profiles/kubecon/events/kubecon-eu-2027.md:2,11
 
