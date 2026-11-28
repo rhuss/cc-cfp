@@ -41,6 +41,9 @@ A marketplace is a catalog of plugins that Claude Code can install from.
 /plugin install cfp@cc-rhuss-marketplace
 ----
 +
+`/plugin install` opens a panel on the plugin's details, where you choose a scope.
+Choose *Install for you (user scope)*, which enables cfp in every project on this machine.
++
 Check: Claude Code's plugin list includes cfp.
 +
 [source,bash]
@@ -49,17 +52,18 @@ claude plugin list
 ----
 // expect: contains "cfp@cc-rhuss-marketplace"
 
-. Type `/` in Claude Code, and cfp's commands appear in the form `/cfp:<name>`, for example `/cfp:init` and `/cfp:draft`.
+. Type `/` in Claude Code.
++
+Check: the list shows cfp's commands under its name as `/cfp:<name>`, for example `/cfp:init` and `/cfp:draft`.
 
 === Optional: cc-prose for the voice pass
 
 `cfp` runs the cc-prose humanizer in a step called the voice pass (xref:index.adoc[What cfp does] explains both).
 Without cc-prose, cfp skips the voice pass and tells you so.
-If you want it, cc-prose installs from the same marketplace:
+If you want it, the cc-rhuss-marketplace you added for cfp also carries cc-prose:
 
 [source,text]
 ----
-/plugin marketplace add rhuss/cc-rhuss-marketplace
 /plugin install prose@cc-rhuss-marketplace
 ----
 
@@ -89,7 +93,7 @@ Run `make install` again after each change.
 
 == Set up your store
 
-`cfp` keeps everything it writes in your store, so the store comes next.
+`cfp` keeps your talks, proposals, bios, profiles, resources, and its `config.md` in your store, so the store comes next.
 `/cfp:init` sets it up and copies the KubeCon + CloudNativeCon profile into it, so you can start drafting right after.
 If you run a different `/cfp:` command first, cfp tells you the store isn't set up yet and offers to run `/cfp:init` for you.
 
@@ -141,7 +145,9 @@ Every file in the store is plain markdown.
 You can edit it in any editor or open the store as an Obsidian vault.
 xref:internals/store.adoc[Store files] describes what each file holds.
 
-`config show` reports the config file it read, the file the next write goes to, the data folder, your personal profiles folder, the store, and where the store path came from: `argument`, `environment`, `config`, or `default`.
+The plugin's store CLI has a `config show` command.
+Run it from a shell as `python3 -I <plugin-root>/scripts/cfp_store.py config show`, with the installed plugin's folder in place of `<plugin-root>`.
+It reports the config file it read, the file the next write goes to, the data folder, your personal profiles folder, the store, and where the store path came from: `argument`, `environment`, `config`, or `default`.
 
 [#where-cfp-keeps-its-files]
 == Where cfp keeps its files
@@ -175,6 +181,7 @@ These rules apply to the variables:
 * `CFP_CONFIG_DIR`, `CFP_DATA_DIR`, and `CFP_STORE` count as unset when they're empty.
 A leading `~` is expanded.
 A value that is still relative makes every command that needs it fail with an error that names the variable, for example `CFP_STORE must be an absolute path, got 'talks'`.
+Fix or unset the variable the error names, because later commands fail until you do.
 When `CFP_STORE` is set and names another store than the one you choose, `/cfp:init` warns that the variable overrides the saved store in later sessions until you remove or change it.
 
 === Personal conference profiles
@@ -191,13 +198,14 @@ A symlinked profile folder and a symlinked `profile.md` are copied as regular fi
 Raise it when you change your profile, and the next `/cfp:init` run offers the update.
 * A profile without `seed_version` is copied once, and its store copy is never offered an update.
 * A personal profile with the name of a shipped one replaces the shipped one, and cfp warns about it.
+The warning appears once per `/cfp:init` run.
 To have your variant offered over an existing store copy of the shipped profile, give it a later `seed_version` than the shipped one.
 
 == Running /cfp:init again
 
 Once the store exists, `/cfp:init` shows you its current path and asks what you want:
 
-* `keep it as it is` changes no settings and goes straight to checking the shipped profiles;
+* `keep it as it is` changes no settings and goes straight to checking the seed profiles (shipped and personal);
 * `re-run setup on it` asks the setup questions again to update your answers, and all your data is kept;
 * `use a different path` asks for a new path and runs the setup there.
 
