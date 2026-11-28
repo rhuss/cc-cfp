@@ -283,7 +283,7 @@ fields:
 ----
 
 `cfp` picks exactly one relevance field.
-ExampleConf has no `benefits` field, so cfp takes the first reviewer-only long-text field in form order, leaving out `previously_presented`.
+ExampleConf has no `benefits` field, so cfp takes the first reviewer-only long-text field in form order, leaving out `previously_presented` and `resources`.
 That's `program_notes`, and `/cfp:profile show` reports it as the `relevance_field`.
 
 `/cfp:draft` writes `program_notes` with its guidance for relevance fields: who benefits by persona, why now, what's new, credentials and evidence, and the data shown, without restating the abstract.
