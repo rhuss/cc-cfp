@@ -34,12 +34,15 @@ def reviewer_json(scores=None, verdict="revise", suggestions=None, comments=None
     scores = scores or {c: 4.0 for c in CRITERIA}
     comments = comments if comments is not None else {c: f"Comment on {c}." for c in scores}
     return {
-        "scores": scores,
-        "comments": comments,
+        "criteria": [{"id": c, "score": scores[c], "comment": comments.get(c, "")} for c in scores],
         "verdict": verdict,
         "suggestions": suggestions if suggestions is not None else [{"field": "abstract", "text": "State the takeaways."}],
     }
 
+
+
+def entry(data, cid):
+    return next(e for e in data["criteria"] if e["id"] == cid)
 
 def test_packet_contents(seeded_store, pid):
     for n in range(4):
@@ -78,24 +81,35 @@ def test_packet_carries_no_bio_when_the_form_has_none(seeded_store, pid):
 
 def test_record_rejects_missing_criterion_and_bad_values(seeded_store, pid):
     data = reviewer_json()
-    del data["scores"]["speaker"]
+    data["criteria"] = [e for e in data["criteria"] if e["id"] != "speaker"]
     with pytest.raises(CfpError, match="speaker"):
         review.record(seeded_store, pid, data, today=TODAY)
     data = reviewer_json()
-    data["scores"]["content"] = 6
+    entry(data, "content")["score"] = 6
     with pytest.raises(CfpError, match="content"):
         review.record(seeded_store, pid, data, today=TODAY)
     data = reviewer_json()
-    del data["comments"]["relevance"]
+    del entry(data, "relevance")["comment"]
     with pytest.raises(CfpError, match="relevance"):
+        review.record(seeded_store, pid, data, today=TODAY)
+    data = reviewer_json()
+    data["criteria"].append({"id": "content", "score": 1.0, "comment": "Again."})
+    with pytest.raises(CfpError, match="content"):
+        review.record(seeded_store, pid, data, today=TODAY)
+    data = reviewer_json()
+    data["criteria"][0] = "content"
+    with pytest.raises(CfpError, match="criteria"):
         review.record(seeded_store, pid, data, today=TODAY)
     data = reviewer_json(suggestions=[{"text": "no field"}])
     with pytest.raises(CfpError, match="field"):
         review.record(seeded_store, pid, data, today=TODAY)
     with pytest.raises(CfpError):
-        review.record(seeded_store, pid, {"scores": "bad"}, today=TODAY)
+        review.record(seeded_store, pid, {"criteria": "bad"}, today=TODAY)
+    with pytest.raises(CfpError, match="criteria"):
+        # The old two-map shape is no longer accepted.
+        review.record(seeded_store, pid, {"scores": {c: 4.0 for c in CRITERIA}, "comments": {c: "C." for c in CRITERIA}}, today=TODAY)
     data = reviewer_json()
-    data["scores"]["content"] = True  # JSON true is not a score, even though bool is an int in Python
+    entry(data, "content")["score"] = True  # JSON true is not a score, even though bool is an int in Python
     with pytest.raises(CfpError, match="number"):
         review.record(seeded_store, pid, data, today=TODAY)
     assert review.history(seeded_store, pid)["rounds"] == []
@@ -146,6 +160,6 @@ def test_review_cli(seeded_store, pid, run_cli, write_json):
     assert len(packet["packet"]["examples"]) == 1
     recorded = run_cli("review", "record", "--proposal", pid, "--from-json", write_json(reviewer_json()))
     assert recorded["round"] == 1 and recorded["verdict"] == "pass"
-    bad = run_cli("review", "record", "--proposal", pid, "--from-json", write_json({"scores": {}}), expect_ok=False)
+    bad = run_cli("review", "record", "--proposal", pid, "--from-json", write_json({"criteria": []}), expect_ok=False)
     assert bad.code == 1
     assert len(run_cli("review", "history", "--proposal", pid)["rounds"]) == 1

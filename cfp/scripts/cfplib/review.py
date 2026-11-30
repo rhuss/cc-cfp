@@ -91,25 +91,32 @@ def packet(store_path, proposal_id, examples=3):
 def _validate(data, criteria, scale_max):
     if not isinstance(data, dict):
         raise CfpError("reviewer JSON must be an object")
-    scores = data.get("scores")
-    comments = data.get("comments")
-    if not isinstance(scores, dict):
-        raise CfpError("reviewer JSON needs a 'scores' object with one number per criterion")
-    if not isinstance(comments, dict):
-        raise CfpError("reviewer JSON needs a 'comments' object with one comment per criterion")
+    # One {id, score, comment} object per criterion. Every prose string closes its
+    # own object, the same shape as a suggestion, which keeps the reviewer's JSON
+    # from closing a shared comments map too early.
+    entries = data.get("criteria")
+    if not isinstance(entries, list):
+        raise CfpError("reviewer JSON needs a 'criteria' list with one {id, score, comment} object per criterion")
+    by_id = {}
+    for item in entries:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            raise CfpError("every 'criteria' entry must be an object with an 'id', a 'score', and a 'comment'")
+        if item["id"] in by_id:
+            raise CfpError(f"reviewer JSON lists criterion '{item['id']}' twice")
+        by_id[item["id"]] = item
     clean_scores = {}
     clean_comments = {}
     for criterion in criteria:
         cid = str(criterion.get("id"))
-        if cid not in scores:
+        if cid not in by_id or "score" not in by_id[cid]:
             raise CfpError(f"reviewer JSON is missing a score for criterion '{cid}'")
-        value = scores[cid]
+        value = by_id[cid]["score"]
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise CfpError(f"score for '{cid}' must be a number, got {value!r}")
         if value < 0 or value > scale_max:
             raise CfpError(f"score for '{cid}' must be between 0 and {scale_max}, got {value}")
         clean_scores[cid] = float(value)
-        comment = comments.get(cid)
+        comment = by_id[cid].get("comment")
         if not isinstance(comment, str) or not comment.strip():
             raise CfpError(f"reviewer JSON is missing a comment for criterion '{cid}'")
         clean_comments[cid] = comment.strip()

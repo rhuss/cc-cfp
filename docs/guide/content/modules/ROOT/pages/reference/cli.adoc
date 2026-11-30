@@ -444,7 +444,8 @@ a|* `--proposal <id>`, required
 a|* `--proposal <id>`, required
 * `--from-json <file>`, required: the reviewer's JSON
 |`round`, `verdict`, `reviewer_verdict`, `average`, `below_min`, `thresholds`, `suggestions`.
-The JSON needs `scores` and `comments` with one entry per rubric criterion.
+The JSON needs a `criteria` list with one `{id, score, comment}` object per rubric criterion.
+The round stores the scores and comments as maps keyed by criterion id.
 It can hold `suggestions` (a list of `{field, text}`, at most five are kept) and `verdict` (`pass` or `revise`).
 
 |`history`

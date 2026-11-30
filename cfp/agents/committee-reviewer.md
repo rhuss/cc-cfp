@@ -46,24 +46,17 @@ Be strict. A 4 is a proposal you would argue for in the committee call. A 5 is o
 
 Reply with exactly one JSON object and nothing else: no prose before or after, no code fence, no trailing commentary. The caller parses your whole reply as JSON.
 
-Schema, shown with the five KubeCon criteria as the example. The keys of `scores` and `comments` are the criterion ids from `rubric.criteria` in the packet, which may differ from this example:
+Schema, shown with the five KubeCon criteria as the example. The `id` values in `criteria` are the criterion ids from `rubric.criteria` in the packet, which may differ from this example:
 
 ```json
 {
-  "scores": {
-    "content": 3.5,
-    "originality": 4.0,
-    "relevance": 4.5,
-    "speaker": 4.0,
-    "not_product_pitch": 5.0
-  },
-  "comments": {
-    "content": "Judgment sentence. Evidence sentence.",
-    "originality": "Judgment sentence. Evidence sentence.",
-    "relevance": "Judgment sentence. Evidence sentence.",
-    "speaker": "Judgment sentence. Evidence sentence.",
-    "not_product_pitch": "Judgment sentence. Evidence sentence."
-  },
+  "criteria": [
+    {"id": "content", "score": 3.5, "comment": "Judgment sentence. Evidence sentence."},
+    {"id": "originality", "score": 4.0, "comment": "Judgment sentence. Evidence sentence."},
+    {"id": "relevance", "score": 4.5, "comment": "Judgment sentence. Evidence sentence."},
+    {"id": "speaker", "score": 4.0, "comment": "Judgment sentence. Evidence sentence."},
+    {"id": "not_product_pitch", "score": 5.0, "comment": "Judgment sentence. Evidence sentence."}
+  ],
   "verdict": "revise",
   "suggestions": [
     {"field": "abstract", "text": "Name the failure mode in sentence one instead of the technology; the current opening could head any talk on the project."},
@@ -74,8 +67,7 @@ Schema, shown with the five KubeCon criteria as the example. The keys of `scores
 
 Rules for the object:
 
-- `scores`: one number per criterion id, 0 to `scale_max`, whole or half steps.
-- `comments`: one string per criterion id, two sentences.
+- `criteria`: one object per criterion id, in the order of `rubric.criteria`, each with `id`, `score` (0 to `scale_max`, whole or half steps), and `comment` (two sentences). Every object closes right after its `comment` string.
 - `verdict`: `"pass"` or `"revise"`.
 - `suggestions`: a list of zero to five objects with `field` (an id from `fields`) and `text` (an instruction). An empty list is valid for a pass.
 - No em-dash or en-dash characters anywhere in the strings.

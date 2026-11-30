@@ -37,8 +37,8 @@ Do not paste the drafted fields, the rubric, or any drafting history into the pr
 
 The agent may wrap the object in prose or a code fence despite the instruction. Take the first `{` ... `}` block that parses as JSON. Then check:
 
-1. `scores` is a map with exactly the criterion ids from `packet.rubric.criteria`; every value is a number from 0 to `packet.rubric.scale_max` in whole or half steps.
-2. `comments` is a map with the same criterion ids; every value is a non-empty string.
+1. `criteria` is a list with exactly one object per criterion id from `packet.rubric.criteria`, no id twice.
+2. Every entry has a `score` from 0 to `packet.rubric.scale_max` in whole or half steps and a non-empty `comment` string.
 3. `verdict` is `"pass"` or `"revise"`.
 4. `suggestions` is a list (may be empty) of objects with a `field` string that is an id in `packet.fields` and a non-empty `text` string.
 

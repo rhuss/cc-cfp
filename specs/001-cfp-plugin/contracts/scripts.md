@@ -77,15 +77,20 @@ Conventions:
 | Subcommand | Input | Output |
 |---|---|---|
 | `review packet --proposal <id> [--examples <n>]` | Builds the reviewer input: rubric, pass thresholds, rejection reasons, up to `n` calibration examples (default 3), drafted fields, audience level, track, session type. | `{packet: {...}}` |
-| `review record --proposal <id> --from-json <file>` | Validates the reviewer JSON (`scores` for every criterion, `comments`, `suggestions`), appends a round, computes `verdict` from thresholds (reviewer verdict is advisory). | `{round, verdict, average, below_min: [criterion], suggestions}` |
+| `review record --proposal <id> --from-json <file>` | Validates the reviewer JSON (one `criteria` entry with `id`, `score`, and `comment` for every criterion, `suggestions`), appends a round with the scores and comments stored as maps by criterion id, computes `verdict` from thresholds (reviewer verdict is advisory). | `{round, verdict, average, below_min: [criterion], suggestions}` |
 | `review history --proposal <id>` | | `{rounds: [...]}` |
 
 Reviewer JSON schema (produced by the `committee-reviewer` agent):
 
 ```json
 {
-  "scores": {"content": 3.5, "originality": 4.0, "relevance": 4.5, "speaker": 4.0, "not_product_pitch": 5.0},
-  "comments": {"content": "...", "originality": "...", "relevance": "...", "speaker": "...", "not_product_pitch": "..."},
+  "criteria": [
+    {"id": "content", "score": 3.5, "comment": "..."},
+    {"id": "originality", "score": 4.0, "comment": "..."},
+    {"id": "relevance", "score": 4.5, "comment": "..."},
+    {"id": "speaker", "score": 4.0, "comment": "..."},
+    {"id": "not_product_pitch", "score": 5.0, "comment": "..."}
+  ],
   "verdict": "revise",
   "suggestions": [{"field": "abstract", "text": "..."}]
 }

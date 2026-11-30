@@ -398,7 +398,7 @@ A criterion has these keys:
 |string
 |none
 |present and unique
-|The keys of the reviewer's scores and comments.
+|The `id` of each reviewer `criteria` entry, and the keys of a stored round's scores and comments.
 
 |`name`
 |string
