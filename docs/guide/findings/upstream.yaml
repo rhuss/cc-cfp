@@ -257,7 +257,8 @@ findings:
     at the development install command.
   evidence: README.md:9-16 makes /plugin install cfp@cc-rhuss-marketplace the user
     path; make install is development only (README.md:104-115).
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
 - id: UF-18
   source: cfp
   kind: doc-drift
@@ -269,7 +270,8 @@ findings:
   evidence: cfp/scripts/cfplib/store.py:57 rejects any name containing '..', so a
     folder such as a..b is skipped with a warning whose text suggests the name is
     valid.
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
 - id: UF-19
   source: cfp
   kind: doc-drift
@@ -281,7 +283,8 @@ findings:
     whitespace-only values as unset.
   evidence: cfp/scripts/cfplib/paths.py:58-66 strips the value before the empty check;
     specs/002-xdg-config-store/contracts/paths.md:7 already says 'Empty or whitespace-only'.
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
 - id: UF-20
   source: cfp
   kind: doc-drift
@@ -292,7 +295,8 @@ findings:
     fails on an invalid CFP_CONFIG_DIR.
   evidence: cfp/scripts/cfp_store.py:334-349 fails on CFP_CONFIG_DIR too; cfp/scripts/cfplib/paths.py:134-149
     raises from read_config.
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
 - id: UF-21
   source: cfp
   kind: doc-drift
@@ -304,7 +308,8 @@ findings:
     and code also update personal seed profiles.
   evidence: cfp/skills/init/SKILL.md:69 says the store keeps a copy of every seed
     profile, shipped or personal; cfp/scripts/cfplib/seeds.py:300-394 covers both.
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
 - id: UF-22
   source: cfp
   kind: doc-drift
@@ -315,4 +320,5 @@ findings:
     orders.
   evidence: cfp/skills/status/SKILL.md:22 orders them draft, ready, submitted, accepted,
     presented, rejected, withdrawn. Same set, different order.
-  status: collected
+  status: drafted
+  reverified_commit: e786202ef18fb49d97a27424d0479c5883405776
